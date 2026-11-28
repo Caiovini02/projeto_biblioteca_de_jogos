@@ -4,6 +4,7 @@
 
 {% block css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/detalhes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}" />
 {% endblock %}
 
 {% block content %}
@@ -18,12 +19,14 @@
 
     <a href="{{ url_for('homepage') }}" class="botao-voltar">Catálogo</a>
 
-    <button id="carrinho" class="carrinho">
-        Carrinho <b id="carrinho-b">0</b>
-    </button>
+     <a id="carrinho" class="carrinho" href="#loja" aria-label="Abrir carrinho ({{ carrinho_qtd }})">
+        Carrinho <b id="carrinho-b">{{ carrinho_qtd }}</b>
+    </a>
 
     {% include "partials/usuario.html" %}
 </header>
+
+{% include "partials/loja.html" %}
 
 <main class="pagina">
 
@@ -50,12 +53,6 @@
                         <span class="selo-desconto">-{{ jogo.desconto }}%</span>
                     {% endif %}
                 </div>
-            </div>
-
-            <div class="miniaturas-galeria">
-                <div class="miniatura ativa">Imagem 1</div>
-                <div class="miniatura">Imagem 2</div>
-                <div class="miniatura">Imagem 3</div>
             </div>
         </section>
 
@@ -108,9 +105,14 @@
                     <strong class="preco-atual">{{ jogo.preco_final | moeda }}</strong>
                 </div>
                 <span class="aviso-preco">Preço ilustrativo para o protótipo.</span>
-                <button class="botao-compra" type="button" disabled>
-                    Adicionar ao carrinho
-                </button>
+                {% if jogo.id in carrinho_ids %}
+                    <a class="botao-compra no-carrinho" href="#loja">✓ No carrinho · Ver carrinho</a>
+                {% else %}
+                    <form class="form-compra" action="{{ url_for('adicionar_ao_carrinho', jogo_id=jogo.id) }}" method="post">
+                        <input type="hidden" name="next" value="{{ request.full_path }}" />
+                        <button class="botao-compra" type="submit">Adicionar ao carrinho</button>
+                    </form>
+                {% endif %}
             </section>
 
         </section>

@@ -1,0 +1,357 @@
+/*------------------------------Loja (painel do carrinho)------------------------------*/
+
+html:has(.loja:target) {
+  overflow: hidden;
+}
+
+.loja {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  height: 100vh;
+  height: 100dvh;
+  border-left: 1px solid var(--borda);
+  background: var(--superficie);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0.3s;
+}
+
+.loja:target {
+  transform: none;
+  visibility: visible;
+  box-shadow: -18px 0 44px rgba(0, 0, 0, 0.3);
+}
+
+.loja-fundo {
+  display: none;
+}
+
+.loja:target + .loja-fundo {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(0, 0, 0, 0.45);
+  animation: loja-fundo-surge 0.25s;
+}
+
+@keyframes loja-fundo-surge {
+  from {
+    opacity: 0;
+  }
+}
+
+.loja a:focus-visible,
+.loja button:focus-visible {
+  outline: 2px solid var(--destaque-texto);
+  outline-offset: 2px;
+}
+
+.target-close {
+  display: none;
+}
+
+
+/*------------------------------Topo do painel------------------------------*/
+.loja-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.loja-titulo {
+  margin: 0;
+  font-size: 26px;
+}
+
+.loja-titulo small {
+  margin-left: 8px;
+  color: var(--texto-secundario);
+  font: 400 14px var(--f-texto);
+}
+
+.loja-fechar {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--texto-secundario);
+  font-size: 18px;
+}
+
+.loja-fechar:hover {
+  color: var(--destaque-texto);
+}
+
+
+/*------------------------------Itens do carrinho------------------------------*/
+.loja-itens {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 18px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.loja-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo);
+}
+
+.loja-capa {
+  width: 56px;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.loja-capa.capa-vazia {
+  display: grid;
+  place-items: center;
+  background: var(--borda);
+  font: 700 18px/1 var(--f-titulo);
+}
+
+.loja-item-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.loja-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.loja-item-link:hover {
+  color: var(--destaque-texto);
+}
+
+.loja-item-genero {
+  color: var(--rotulo);
+  font-size: 13px;
+}
+
+.loja-item-preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.loja-item-preco .desconto {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loja-item-preco s {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.loja-item-preco strong {
+  font: 700 18px/1 var(--f-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.loja-remover {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--texto-secundario);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.loja-remover:hover {
+  border-color: var(--erro, #e5484d);
+  color: var(--erro, #e5484d);
+}
+
+
+/*------------------------------Resumo e botões (Comprar)------------------------------*/
+.loja-resumo {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--borda);
+}
+
+.loja-valores {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.loja-valores dt {
+  color: var(--texto-secundario);
+}
+
+.loja-valores dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.loja-valores .loja-economia {
+  color: var(--destaque-texto);
+  font-weight: 600;
+}
+
+.loja-valores .loja-total-rotulo {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.loja-valores .loja-total {
+  font: 700 26px/1 var(--f-titulo);
+}
+
+.loja-aviso {
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.loja-aviso a {
+  color: var(--destaque-texto);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.loja-acoes {
+  display: grid;
+  gap: 8px;
+}
+
+.btn-comprar,
+.loja-explorar {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-comprar:hover,
+.loja-explorar:hover {
+  background: var(--destaque-hover);
+}
+
+.btn-limpar {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-limpar:hover {
+  border-color: var(--erro, #e5484d);
+  color: var(--erro, #e5484d);
+}
+
+
+/*------------------------------Carrinho vazio------------------------------*/
+.loja-vazio {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  flex: 1;
+  padding: 24px 18px;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+.loja-vazio .loja-explorar {
+  width: auto;
+  padding: 10px 20px;
+}
+
+
+/*------------------------------Botão de adicionar nos cards------------------------------*/
+.card-jogo {
+  scroll-margin-top: 16px;
+}
+
+.acao-carrinho {
+  padding: 0 14px 14px;
+}
+
+.btn-adicionar,
+.btn-no-carrinho {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-adicionar {
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+}
+
+.btn-adicionar:hover {
+  background: var(--destaque-hover);
+}
+
+.btn-no-carrinho {
+  border: 1px solid var(--borda);
+  color: var(--destaque-texto);
+}
+
+.btn-no-carrinho:hover {
+  border-color: var(--destaque-texto);
+}
+
+
+/*------------------------------Responsividade e movimento reduzido------------------------------*/
+@media (max-width: 900px) {
+  .loja-itens {
+    padding: 12px;
+  }
+
+  .loja-topo,
+  .loja-resumo {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loja {
+    transition: none;
+  }
+
+  .loja:target + .loja-fundo {
+    animation: none;
+  }
+}

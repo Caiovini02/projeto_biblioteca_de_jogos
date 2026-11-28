@@ -1,9 +1,23 @@
 {% extends "base.html" %}
 
+{% macro acao_carrinho(jogo, ancora) %}
+  <div class="acao-carrinho">
+    {% if jogo.id in carrinho_ids %}
+      <a class="btn-no-carrinho" href="#loja">✓ No carrinho</a>
+    {% else %}
+      <form action="{{ url_for('adicionar_ao_carrinho', jogo_id=jogo.id) }}" method="post">
+        <input type="hidden" name="next" value="{{ request.full_path }}#{{ ancora }}" />
+        <button class="btn-adicionar" type="submit" aria-label="Adicionar {{ jogo.titulo }} ao carrinho">Adicionar ao carrinho</button>
+      </form>
+    {% endif %}
+  </div>
+{% endmacro %}
+
 {% block title %}Catálogo | Nimbox{% endblock %}
 {% block css %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}"
 {% endblock %}
 
 {% block content %}
@@ -26,10 +40,14 @@
 
         <button class="btn-buscar" type="submit" form="filtros">Buscar</button>
       </div>
-      <button id="carrinho" class="carrinho">
-        Carrinho <b id="carrinho-b">0</b>
-      </button>
+       <a id="carrinho" class="carrinho" href="#loja" aria-label="Abrir carrinho ({{ carrinho_qtd }})">
+        Carrinho <b id="carrinho-b">{{ carrinho_qtd }}</b>
+      </a>
     </header>
+
+     <!------------------------------Loja (painel do carrinho)------------------------------>
+
+    {% include "partials/loja.html" %}
 
     <!------------------------------Menu lateral------------------------------>
 

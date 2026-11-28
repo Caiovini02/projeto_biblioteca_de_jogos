@@ -485,6 +485,26 @@ img {
 }
 
 
+.form-compra {
+    width: 100%;
+}
+
+a.botao-compra {
+    display: block;
+    text-align: center;
+}
+
+.botao-compra.no-carrinho:not(:disabled) {
+    border: 1px solid var(--borda);
+    background: transparent;
+    color: var(--destaque-texto);
+}
+
+.botao-compra.no-carrinho:hover {
+    border-color: var(--destaque-texto);
+}
+
+
 /*------------------------------Avaliações------------------------------*/
 .secao-avaliacoes {
     display: grid;

@@ -1,4 +1,4 @@
-from flask import abort, flash, g, redirect, render_template, request, url_for
+from flask import (abort, flash, g, redirect, render_template, request, url_for)
 
 from projeto import app
 
@@ -12,14 +12,28 @@ from projeto.catalogo import (
     verificar_preco_maximo,
     listar_generos,
     localizar_genero,
+    moeda,
     normalizar_ordenacao,
     ordenar_jogos,
 )
 
-from projeto.autenticacao import encerrar_sessao, iniciar_sessao, verificar_credenciais
+from projeto.autenticacao import (
+    encerrar_sessao,
+    iniciar_sessao,
+    verificar_credenciais
+)
+
 from projeto.forms import validar_cadastro
 from projeto.models import EmailJaCadastrado, cadastrar_usuario
 
+from projeto.carrinho import (
+    adicionar_jogo,
+    calcular_total,
+    destino_seguro,
+    esvaziar,
+    listar_itens,
+    remover_jogo,
+)
 
 # /-------------------------Routes na homepage-------------------------\ 
 
@@ -63,7 +77,57 @@ def detalhes(jogo_id):
     return render_template("detalhes.html", jogo=jogo)
 
 
-# /-------------------------Route de autenticação-------------------------\ 
+# /-------------------------Routes do carrinho (loja)-------------------------\ 
+@app.route("/carrinho/adicionar/<int:jogo_id>", methods=["POST"])
+def adicionar_ao_carrinho(jogo_id):
+    destino = destino_seguro(request.form.get("next"), url_for("homepage"))
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        flash("Esse jogo não está mais no catálogo.", "erro")
+    elif adicionar_jogo(jogo_id):
+        flash(f"{jogo['titulo']} foi adicionado ao carrinho.", "sucesso")
+    else:
+        flash(f"{jogo['titulo']} já está no seu carrinho.", "info")
+    return redirect(destino)
+
+
+@app.route("/carrinho/remover/<int:jogo_id>", methods=["POST"])
+def remover_do_carrinho(jogo_id):
+    remover_jogo(jogo_id)
+    padrao = url_for("homepage") + "#loja"
+    return redirect(destino_seguro(request.form.get("next"), padrao))
+
+
+@app.route("/carrinho/esvaziar", methods=["POST"])
+def esvaziar_carrinho():
+    esvaziar()
+    padrao = url_for("homepage") + "#loja"
+    return redirect(destino_seguro(request.form.get("next"), padrao))
+
+
+@app.route("/comprar", methods=["POST"])
+def comprar():
+    if app.config.get("LOJA_EXIGE_LOGIN", True) and g.usuario is None:
+        flash("Entre na sua conta para finalizar a compra.", "erro")
+        return redirect(url_for("login"))
+
+    itens = listar_itens()
+    if not itens:
+        flash("Seu carrinho está vazio.", "erro")
+        return redirect(url_for("homepage"))
+
+    quantidade = len(itens)
+    total = calcular_total(itens)["total"]
+    esvaziar()
+    flash(
+        f"Compra realizada! {quantidade} {'jogo' if quantidade == 1 else 'jogos'}, "
+        f"total de {moeda(total)}.",
+        "sucesso",
+    )
+    return redirect(url_for("homepage"))
+
+
+# /-------------------------Routes de autenticação-------------------------\ 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
