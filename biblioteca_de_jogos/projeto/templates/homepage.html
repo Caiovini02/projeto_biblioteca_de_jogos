@@ -225,7 +225,7 @@
                 {% for jogo in jogos %}
                   <article class="card-jogo">
                     {% if eh_admin %}
-                      <a class="botao-editar" href="#" aria-label="Editar {{ jogo.titulo }}">Editar</a>
+                      <a class="botao-editar" href="{{ url_for('editar_jogo', jogo_id=jogo.id) }}" aria-label="Editar {{ jogo.titulo }}">Editar</a>
                     {% endif %}
                     <a class="card-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                     {% if jogo.capa %}
@@ -272,7 +272,7 @@
 
         <!------------------------------Footer------------------------------>
 
-        <footer><strong class="rodape-marca">Nimbox</strong> · chove jogo bom</footer>
+        <footer><strong class="rodape-marca">Nimbox</strong></footer>
       </div>
     </div>
 {% endblock %}
