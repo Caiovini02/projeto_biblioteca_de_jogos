@@ -20,7 +20,8 @@ from projeto.catalogo import (
 from projeto.autenticacao import (
     encerrar_sessao,
     iniciar_sessao,
-    verificar_credenciais
+    verificar_credenciais,
+    admin_obrigatorio,
 )
 
 from projeto.forms import validar_cadastro
@@ -75,6 +76,14 @@ def detalhes(jogo_id):
     if jogo is None:
         abort(404)
     return render_template("detalhes.html", jogo=jogo)
+
+@app.route("/admin/jogos/<int:jogo_id>/editar")
+@admin_obrigatorio
+def editar_jogo(jogo_id):
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        abort(404)
+    return render_template("editar_jogo.html", jogo=jogo)
 
 
 # /-------------------------Routes do carrinho (loja)-------------------------\ 
