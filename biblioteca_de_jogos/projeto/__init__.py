@@ -12,4 +12,6 @@ app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 
-from projeto import autenticacao, routes
+app.config["LOJA_EXIGE_LOGIN"] = True
+
+from projeto import autenticacao,carrinho, routes

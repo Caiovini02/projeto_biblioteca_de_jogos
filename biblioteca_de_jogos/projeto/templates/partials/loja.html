@@ -1,0 +1,76 @@
+<!---------------Partials do carrinho--------------->
+
+<aside id="loja" class="loja" aria-label="Carrinho de compras">
+  <div class="loja-topo">
+    <h2 class="loja-titulo">
+      Carrinho
+      {% if carrinho_qtd %}<small>{{ carrinho_qtd }} {{ "jogo" if carrinho_qtd == 1 else "jogos" }}</small>{% endif %}
+    </h2>
+    <a class="loja-fechar" href="#loja-fechada" aria-label="Fechar carrinho">✕</a>
+  </div>
+
+  {% if carrinho_itens %}
+    <ul class="loja-itens">
+      {% for jogo in carrinho_itens %}
+        <li class="loja-item">
+          {% if jogo.capa %}
+            <img class="loja-capa" src="{{ jogo.capa }}" alt="" />
+          {% else %}
+            <span class="loja-capa capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</span>
+          {% endif %}
+          <div class="loja-item-info">
+            <a class="loja-item-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
+              <h3>{{ jogo.titulo }}</h3>
+            </a>
+            <p class="loja-item-genero">{{ jogo.genero }}</p>
+            <p class="loja-item-preco">
+              {% if jogo.em_promocao %}
+                <span class="desconto">-{{ jogo.desconto }}%</span>
+                <s>{{ jogo.preco|moeda }}</s>
+              {% endif %}
+              <strong>{{ jogo.preco_final|moeda }}</strong>
+            </p>
+          </div>
+          <form action="{{ url_for('remover_do_carrinho', jogo_id=jogo.id) }}" method="post">
+            <input type="hidden" name="next" value="{{ request.full_path }}#loja" />
+            <button class="loja-remover" type="submit" aria-label="Remover {{ jogo.titulo }} do carrinho" title="Remover">✕</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="loja-resumo">
+      <dl class="loja-valores">
+        {% if carrinho_resumo.economia > 0 %}
+          <dt>Subtotal</dt>
+          <dd>{{ carrinho_resumo.subtotal|moeda }}</dd>
+          <dt>Promoções</dt>
+          <dd class="loja-economia">-{{ carrinho_resumo.economia|moeda }}</dd>
+        {% endif %}
+        <dt class="loja-total-rotulo">Total</dt>
+        <dd class="loja-total">{{ carrinho_resumo.total|moeda }}</dd>
+      </dl>
+
+      {% if loja_exige_login and not usuario_logado %}
+        <p class="loja-aviso">Entre na sua conta para finalizar a compra. <a href="{{ url_for('login') }}">Entrar</a></p>
+      {% endif %}
+
+      <div class="loja-acoes">
+        <form action="{{ url_for('comprar') }}" method="post">
+          <button class="btn-comprar" type="submit">Comprar</button>
+        </form>
+        <form action="{{ url_for('esvaziar_carrinho') }}" method="post">
+          <input type="hidden" name="next" value="{{ request.full_path }}#loja" />
+          <button class="btn-limpar" type="submit">Esvaziar carrinho</button>
+        </form>
+      </div>
+    </div>
+  {% else %}
+    <div class="loja-vazio">
+      <p>Seu carrinho está vazio.</p>
+      <a class="loja-explorar" href="{{ destino_catalogo }}">Explorar o catálogo</a>
+    </div>
+  {% endif %}
+</aside>
+<a class="loja-fundo" href="#loja-fechada" aria-label="Fechar carrinho"></a>
+<span id="loja-fechada" class="target-close"></span>

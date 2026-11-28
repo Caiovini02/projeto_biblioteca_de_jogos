@@ -5,6 +5,8 @@ from werkzeug.security import check_password_hash
 
 from projeto import app
 
+from projeto.carrinho import guardar_ids, ids_no_carrinho
+
 from projeto.models import (
     PERFIL_ADMIN,
     PERFIL_USUARIO,
