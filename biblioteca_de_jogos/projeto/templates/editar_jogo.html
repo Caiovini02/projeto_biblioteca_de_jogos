@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block title %}Editar {{ jogo.titulo }} | Nimbox{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editar_jogo.css') }}" />
+{% endblock %}
+
+{% block content %}
+<header class="navbar">
+    <a class="logo" href="{{ url_for('homepage') }}" aria-label="Nimbox, voltar ao catálogo">
+        {% include "partials/logo.html" %}
+    </a>
+
+    <a class="botao-voltar" href="{{ url_for('homepage') }}">
+        Voltar ao catálogo
+    </a>
+</header>
+
+<main class="pagina-edicao">
+    <section class="edicao-card" aria-labelledby="titulo-edicao">
+
+        <p class="edicao-identificacao">Painel administrativo</p>
+        <h1 id="titulo-edicao">Editar jogo</h1>
+        <p class="edicao-subtitulo">
+            Atualize as informações de {{ jogo.titulo }}.
+        </p>
+
+        <form class="edicao-form">
+            <div class="campo">
+                <label for="titulo">Título</label>
+                <input
+                    type="text"
+                    id="titulo"
+                    name="titulo"
+                    value="{{ jogo.titulo }}"
+                    required
+                />
+            </div>
+
+            <div class="campo">
+                <label for="genero">Gênero</label>
+                <input
+                    type="text"
+                    id="genero"
+                    name="genero"
+                    value="{{ jogo.genero }}"
+                    required
+                />
+            </div>
+
+            <div class="campo">
+                <label for="desenvolvedora">Desenvolvedora</label>
+                <input
+                    type="text"
+                    id="desenvolvedora"
+                    name="desenvolvedora"
+                    value="{{ jogo.desenvolvedora or '' }}"
+                />
+            </div>
+
+            <div class="campo">
+                <label for="ano">Ano de lançamento</label>
+                <input
+                    type="number"
+                    id="ano"
+                    name="ano"
+                    value="{{ jogo.ano or '' }}"
+                    min="1950"
+                    max="2100"
+                />
+            </div>
+
+            <div class="campo">
+                <label for="preco">Preço (R$)</label>
+                <input
+                    type="number"
+                    id="preco"
+                    name="preco"
+                    value="{{ jogo.preco }}"
+                    min="0"
+                    step="0.01"
+                    required
+                />
+            </div>
+
+            <div class="campo">
+                <label for="desconto">Desconto (%)</label>
+                <input
+                    type="number"
+                    id="desconto"
+                    name="desconto"
+                    value="{{ jogo.desconto }}"
+                    min="0"
+                    max="100"
+                    required
+                />
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="capa">Caminho da capa</label>
+                <input
+                    type="text"
+                    id="capa"
+                    name="capa"
+                    value="{{ jogo.capa or '' }}"
+                />
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="descricao">Descrição</label>
+                <textarea
+                    id="descricao"
+                    name="descricao"
+                    rows="5"
+                    required
+                >{{ jogo.descricao }}</textarea>
+            </div>
+
+            <div class="edicao-acoes campo-completo">
+                <a class="botao-cancelar" href="{{ url_for('homepage') }}">
+                    Cancelar
+                </a>
+
+                <button class="botao-salvar" type="button">
+                    Salvar alterações
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <strong class="rodape-marca">Nimbox</strong>
+</footer>
+{% endblock %}
