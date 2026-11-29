@@ -622,6 +622,12 @@ select {
   cursor: pointer;
 }
 
+select:hover{
+  background-color: var(--vidro-borda);
+  color: var(--destaque-texto);
+  border-color: var(--card-hover-borda);
+}
+
 .sel {
   display: flex;
   flex-wrap: wrap;
@@ -772,6 +778,7 @@ img {
   gap: 10px;
   align-items: center;
 }
+
 
 .btn-filtrar {
   padding: 8px 16px;
