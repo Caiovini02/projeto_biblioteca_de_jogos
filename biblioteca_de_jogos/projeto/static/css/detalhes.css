@@ -508,6 +508,35 @@ a.botao-compra {
 }
 
 
+/*------------------------------Painel do carrinho nesta página------------------------------*/
+.loja {
+    z-index: 120;
+}
+
+.loja:target + .loja-fundo {
+    z-index: 110;
+}
+
+.target-close {
+    display: none;
+}
+
+.loja-titulo small {
+    margin-left: 8px;
+    color: var(--texto-secundario);
+    font: 400 14px var(--f-texto);
+}
+
+.loja-item-preco .desconto {
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
 /*------------------------------Avaliações------------------------------*/
 .secao-avaliacoes {
     display: grid;

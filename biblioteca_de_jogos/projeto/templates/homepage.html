@@ -111,12 +111,10 @@
                         <span class="destaque-botao">Ver jogo</span>
                       </div>
                     </a>
-                    {% if not loop.first %}
-                      <a class="carrossel-seta anterior" href="#destaque-{{ loop.index - 1 }}" aria-label="Destaque anterior">‹</a>
-                    {% endif %}
-                    {% if not loop.last %}
-                      <a class="carrossel-seta proxima" href="#destaque-{{ loop.index + 1 }}" aria-label="Próximo destaque">›</a>
-                    {% endif %}
+                    {% if loop.length > 1 %}
+                      <a class="carrossel-seta anterior" href="#destaque-{{ loop.length if loop.first else loop.index - 1 }}" aria-label="Destaque anterior">‹</a>
+                      <a class="carrossel-seta proxima" href="#destaque-{{ 1 if loop.last else loop.index + 1 }}" aria-label="Próximo destaque">›</a>
+                    {% endif %}                    
                   </li>
                 {% endfor %}
               </ul>
@@ -225,7 +223,7 @@
                 {% for jogo in jogos %}
                   <article class="card-jogo">
                     {% if eh_admin %}
-                      <a class="botao-editar" href="#" aria-label="Editar {{ jogo.titulo }}">Editar</a>
+                      <a class="botao-editar" href="{{ url_for('editar_jogo', jogo_id=jogo.id) }}" aria-label="Editar {{ jogo.titulo }}">Editar</a>
                     {% endif %}
                     <a class="card-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                     {% if jogo.capa %}
