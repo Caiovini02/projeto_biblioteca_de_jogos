@@ -484,6 +484,9 @@ img {
     cursor: pointer;
 }
 
+.botao-compra:hover{
+    background-color: var(--destaque-hover);
+}
 
 .form-compra {
     width: 100%;
