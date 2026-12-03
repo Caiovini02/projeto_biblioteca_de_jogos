@@ -195,6 +195,7 @@ button {
 
 /*------------------------------Botões de login/cadastro------------------------------*/
 .side nav a.btn-entrar,
+.side nav a.btn-novo-jogo,
 .side nav a.btn-criar {
   margin-bottom: 14px;
   padding: 9px;
@@ -203,12 +204,14 @@ button {
   font-weight: 700;
 }
 
-.side nav a.btn-entrar {
+.side nav a.btn-entrar,
+.side nav a.btn-novo-jogo {
   background: var(--destaque);
   color: var(--sobre-destaque);
 }
 
-.side nav a.btn-entrar:hover {
+.side nav a.btn-entrar:hover,
+.side nav a.btn-novo-jogo:hover {
   background: var(--destaque-hover);
   color: var(--sobre-destaque);
 }

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar jogo | Nimbox{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editar_jogo.css') }}" />
+{% endblock %}
+
+{% block content %}
+<header class="navbar">
+    <a class="logo" href="{{ url_for('homepage') }}" aria-label="Nimbox, voltar ao catálogo">
+        {% include "partials/logo.html" %}
+    </a>
+
+    <a class="botao-voltar" href="{{ url_for('homepage') }}">
+        Voltar ao catálogo
+    </a>
+</header>
+
+<main class="pagina-edicao">
+    <section class="edicao-card" aria-labelledby="titulo-cadastro">
+
+        <p class="edicao-identificacao">Painel administrativo</p>
+        <h1 id="titulo-cadastro">Adicionar jogo</h1>
+        <p class="edicao-subtitulo">
+            Preencha as informações do novo jogo do catálogo.
+        </p>
+
+        {% include "_mensagens.html" %}
+
+        <form class="edicao-form" action="{{ url_for('novo_jogo') }}" method="post">
+            {% include "partials/campos_jogo.html" %}
+
+            <div class="edicao-acoes campo-completo">
+                <a class="botao-cancelar" href="{{ url_for('homepage') }}">
+                    Cancelar
+                </a>
+
+                <button class="botao-salvar" type="submit">
+                    Adicionar jogo
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <strong class="rodape-marca">Nimbox</strong>
+</footer>
+{% endblock %}
