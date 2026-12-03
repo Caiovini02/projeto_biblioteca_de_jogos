@@ -125,7 +125,7 @@ img {
 .pagina {
     flex: 1;
     width: min(1100px, 90%);
-    margin: 24px auto 0;
+    margin: 24px auto 40px;
 }
 
 .caminho-navegacao {
@@ -272,63 +272,23 @@ img {
     background: var(--destaque-hover);
 }
 
-.rodape {
-    margin-top: 40px;
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-size: 13px;
-    background: var(--vidro);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-}
-
 @media (max-width: 900px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px 16px;
+    .pagina {
+        width: auto;
+        margin: 20px 16px 30px;
     }
 
-    .busca {
-        order: 3;
-        flex-basis: 100%;
-        max-width: none;
-        margin: 0;
+    .biblioteca {
+        padding: 18px;
     }
 
-    .botao-voltar {
-        order: 2;
-        margin-left: auto;
-    }
-
-    .carrinho,
-    .usuario {
-        order: 2;
+    .biblioteca-jogos {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
     }
 }
 
 @media (max-width: 600px) {
-    .navbar {
-        gap: 8px;
-    }
-
-    .botao-voltar,
-    .botao-sair,
-    .carrinho {
-        padding: 8px 10px;
-        font-size: 13px;
-    }
-
-    .navbar .botao-voltar,
-    .nome-usuario {
-        display: none;
-    }
-
-    .carrinho {
-        margin-left: auto;
-    }
-
     .biblioteca {
         padding: 16px 12px;
     }
@@ -340,5 +300,9 @@ img {
     .biblioteca-jogos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    .biblioteca-info {
+        padding: 10px 12px 12px;
     }
 }

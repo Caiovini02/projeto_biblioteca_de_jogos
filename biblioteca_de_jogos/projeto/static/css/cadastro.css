@@ -126,18 +126,6 @@ a {
   text-decoration: underline;
 }
 
-
-/*------------------------------footer------------------------------*/
-footer {
-  padding: 28px 20px;
-  text-align: center;
-  color: var(--texto-secundario);
-  font-size: 13px;
-  background: var(--vidro);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
 /* responsividade */
 @media (max-width: 480px) {
   .navbar {

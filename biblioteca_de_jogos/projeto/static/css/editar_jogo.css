@@ -165,16 +165,6 @@ a {
     background: var(--destaque-hover);
 }
 
-
-footer {
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-size: 13px;
-    background: var(--vidro);
-    backdrop-filter: blur(10px);
-}
-
 @media (max-width: 600px) {
     .edicao-card {
         padding: 24px 18px;

@@ -90,10 +90,11 @@
           {% include "_mensagens.html" %}
           {% if destaques %}
           <section class="hero" id="hero" aria-label="Destaques">
-            <div class="carrossel" aria-roledescription="carrossel">
+            <div class="carrossel" aria-roledescription="carrossel" style="--total: {{ destaques|length }}">
               <ul class="carrossel-trilho">
                 {% for jogo in destaques %}
                   <li class="destaque" id="destaque-{{ loop.index }}" aria-roledescription="slide" aria-label="{{ loop.index }} de {{ loop.length }}">
+                    <span class="destaque-ima" aria-hidden="true"></span>
                     <a class="destaque-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                       {% if jogo.capa %}
                         <img class="destaque-capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" />
@@ -124,7 +125,7 @@
               </ul>
               <nav class="carrossel-pontos" aria-label="Escolher destaque">
                 {% for jogo in destaques %}
-                  <a href="#destaque-{{ loop.index }}" aria-label="Destaque {{ loop.index }}: {{ jogo.titulo }}"></a>
+                  <a href="#destaque-{{ loop.index }}" style="--posicao: {{ loop.index0 }}" aria-label="Destaque {{ loop.index }}: {{ jogo.titulo }}"></a>
                 {% endfor %}
               </nav>
             </div>
@@ -271,10 +272,6 @@
             {% endif %}
           </section>
         </main>
-
-        <!------------------------------Footer------------------------------>
-
-        <footer><strong class="rodape-marca">Nimbox</strong></footer>
       </div>
     </div>
 {% endblock %}
