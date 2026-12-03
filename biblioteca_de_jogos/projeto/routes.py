@@ -3,6 +3,10 @@ from flask import (abort, flash, g, redirect, render_template, request, url_for)
 from projeto import app
 
 from projeto.catalogo import (
+    ESCOLHA_DO_MOMENTO,
+    FRASE_DA_ESCOLHA,
+    FUNDO_DA_ESCOLHA,
+    QUANTIDADE_DE_DESTAQUES,
     JogoJaCadastrado,
     buscar_jogo_por_id,
     buscar_por_titulo,
@@ -16,6 +20,7 @@ from projeto.catalogo import (
     moeda,
     normalizar_ordenacao,
     ordenar_jogos,
+    ordenar_por_lancamento,
     salvar_no_catalogo,
 )
 
@@ -59,6 +64,7 @@ def homepage():
     jogos = filtrar_promocao(jogos, promocoes_on)
     jogos = ordenar_jogos(jogos, ordem)
     filtrando = bool(genero or busca or preco or promocoes_on)
+    demais = [jogo for jogo in todos if jogo["id"] != ESCOLHA_DO_MOMENTO]
 
     return render_template(
         "homepage.html",
@@ -69,9 +75,12 @@ def homepage():
         preco_selecionado=preco,
         ordem_selecionada=ordem,
         promocoes_on=promocoes_on,
-        destaques=[] if filtrando else ordenar_jogos(todos, "rate")[:4],
+        escolha=None if filtrando else buscar_jogo_por_id(ESCOLHA_DO_MOMENTO),
+        fundo_da_escolha=FUNDO_DA_ESCOLHA,
+        frase_da_escolha=FRASE_DA_ESCOLHA,
+        destaques=[] if filtrando else ordenar_por_lancamento(demais)[:QUANTIDADE_DE_DESTAQUES],
         promocoes=[] if filtrando else sorted(filtrar_promocao(todos, True), key=lambda jogo: jogo["desconto"], reverse=True),
-        em_alta=[] if filtrando else sorted(todos, key=lambda jogo: jogo["avaliacoes"], reverse=True)[:5],
+        melhores_avaliacoes=[] if filtrando else ordenar_jogos(todos, "rate")[:5],
     )
 
 

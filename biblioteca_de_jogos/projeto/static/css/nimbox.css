@@ -129,7 +129,24 @@ body::before {
 }
 
 .rodape-sobre p {
-  max-width: 46ch;
+  max-width: 64ch;
+}
+
+.rodape-telefone {
+  color: var(--texto);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rodape-email {
+  color: var(--destaque-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.rodape-email:hover {
+  color: var(--texto);
 }
 
 .rodape .logo {
@@ -166,6 +183,22 @@ body::before {
   padding-top: 16px;
   border-top: 1px solid var(--borda);
   font-size: 13px;
+}
+
+.rodape-marca {
+  color: var(--texto);
+  font: 400 15px var(--f-marca);
+}
+
+.rodape-marca::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 10px;
+  border-radius: 50%;
+  background: var(--destaque);
+  vertical-align: middle;
 }
 
 @media (max-width: 900px) {
