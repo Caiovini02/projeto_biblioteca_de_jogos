@@ -3,6 +3,7 @@ from flask import (abort, flash, g, redirect, render_template, request, url_for)
 from projeto import app
 
 from projeto.catalogo import (
+    JogoJaCadastrado,
     buscar_jogo_por_id,
     buscar_por_titulo,
     carregar_jogos,
@@ -15,6 +16,7 @@ from projeto.catalogo import (
     moeda,
     normalizar_ordenacao,
     ordenar_jogos,
+    salvar_no_catalogo,
 )
 
 from projeto.autenticacao import (
@@ -25,7 +27,7 @@ from projeto.autenticacao import (
     login_obrigatorio,
 )
 
-from projeto.forms import validar_cadastro
+from projeto.forms import ler_jogo, validar_cadastro, validar_jogo
 from projeto.models import EmailJaCadastrado, cadastrar_usuario
 
 from projeto.carrinho import (
@@ -79,6 +81,28 @@ def detalhes(jogo_id):
     if jogo is None:
         abort(404)
     return render_template("detalhes.html", jogo=jogo)
+
+@app.route("/admin/jogos/novo", methods=["GET", "POST"])
+@admin_obrigatorio
+def novo_jogo():
+    jogo = {"desconto": 0}
+    if request.method == "POST":
+        jogo = ler_jogo(request.form)
+        erros = validar_jogo(jogo)
+        if not erros:
+            try:
+                novo = salvar_no_catalogo(jogo)
+            except JogoJaCadastrado:
+                erros.append("Já existe um jogo com esse título e ano no catálogo.")
+            else:
+                flash(f"{novo['titulo']} foi adicionado ao catálogo.", "sucesso")
+                return redirect(url_for("detalhes", jogo_id=novo["id"]))
+
+        for erro in erros:
+            flash(erro, "erro")
+
+    return render_template("novo_jogo.html", jogo=jogo)
+
 
 @app.route("/admin/jogos/<int:jogo_id>/editar")
 @admin_obrigatorio

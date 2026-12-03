@@ -153,6 +153,7 @@ a {
 .botao-salvar {
     background: var(--destaque);
     color: var(--sobre-destaque);
+    cursor: pointer;
 }
 
 .botao-cancelar:hover {

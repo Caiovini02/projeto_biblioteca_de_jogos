@@ -64,6 +64,9 @@
             <form class="form-sair" action="{{ url_for('logout') }}" method="post">
               <button class="btn-sair" type="submit">Sair</button>
             </form>
+            {% if eh_admin %}
+              <a class="btn-novo-jogo" href="{{ url_for('novo_jogo') }}">Adicionar jogo</a>
+            {% endif %}
             <a href="{{ url_for('biblioteca') }}">Minha biblioteca</a>
           {% else %}
 
