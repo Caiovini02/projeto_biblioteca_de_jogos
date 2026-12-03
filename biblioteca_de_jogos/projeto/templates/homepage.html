@@ -64,6 +64,7 @@
             <form class="form-sair" action="{{ url_for('logout') }}" method="post">
               <button class="btn-sair" type="submit">Sair</button>
             </form>
+            <a href="{{ url_for('biblioteca') }}">Minha biblioteca</a>
           {% else %}
 
             <p class="side-texto">Entre para avaliar jogos, comprar e ver sua biblioteca</p>
