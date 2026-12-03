@@ -22,6 +22,7 @@ from projeto.autenticacao import (
     iniciar_sessao,
     verificar_credenciais,
     admin_obrigatorio,
+    login_obrigatorio,
 )
 
 from projeto.forms import validar_cadastro
@@ -35,6 +36,8 @@ from projeto.carrinho import (
     listar_itens,
     remover_jogo,
 )
+
+from projeto.biblioteca import carregar_biblioteca
 
 # /-------------------------Routes na homepage-------------------------\ 
 
@@ -134,6 +137,12 @@ def comprar():
         "sucesso",
     )
     return redirect(url_for("homepage"))
+
+
+@app.route("/biblioteca")
+@login_obrigatorio
+def biblioteca():
+    return render_template("biblioteca.html", jogos=carregar_biblioteca(g.usuario["id"]))
 
 
 # /-------------------------Routes de autenticação-------------------------\ 

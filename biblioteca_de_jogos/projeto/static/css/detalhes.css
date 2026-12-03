@@ -134,6 +134,7 @@ img {
     white-space: nowrap;
 }
 
+.botao-biblioteca,
 .botao-sair {
     padding: 9px 14px;
     border-radius: 8px;
@@ -143,6 +144,7 @@ img {
     transition: border-color 0.15s, color 0.15s;
 }
 
+.botao-biblioteca:hover,
 .botao-sair:hover {
     border-color: var(--destaque-texto);
     color: var(--destaque-texto);
