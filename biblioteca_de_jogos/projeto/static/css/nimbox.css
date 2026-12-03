@@ -34,6 +34,12 @@
   --f-marca: "Righteous", "Trebuchet MS", sans-serif;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 body::before {
   content: "";
   position: fixed;
@@ -96,14 +102,162 @@ body::before {
   font: 400 48px/1 var(--f-marca);
 }
 
-.rodape-marca {
-  font: 400 16px var(--f-marca);
+.rodape {
+  margin-top: auto;
+  padding: 32px 28px 22px;
+  border-top: 1px solid var(--borda);
+  background: var(--vidro);
+  color: var(--texto-secundario);
+  font-size: 14px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.rodape-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 28px 72px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rodape-sobre {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 10px;
+}
+
+.rodape-sobre p {
+  max-width: 46ch;
+}
+
+.rodape .logo {
+  font-size: 22px;
+}
+
+.rodape-links {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 2px;
+}
+
+.rodape-titulo {
+  margin-bottom: 4px;
   color: var(--texto);
+  font: italic 800 19px/1.2 var(--f-titulo);
+  text-transform: uppercase;
+}
+
+.rodape-links a {
+  padding: 4px 0;
+  color: var(--texto-secundario);
+  font-weight: 500;
+}
+
+.rodape-links a:hover {
+  color: var(--destaque-texto);
+}
+
+.rodape-aviso {
+  max-width: 1100px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+  font-size: 13px;
 }
 
 @media (max-width: 900px) {
+  html body {
+    font-size: 16px;
+  }
+
+  body .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
   .navbar .logo {
     font-size: 20px;
+  }
+
+  .navbar .busca {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .navbar .nav-catalogo {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar .nome-usuario {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body .navbar {
+    position: relative;
+    gap: 8px;
+  }
+
+  .navbar .nav-catalogo {
+    display: none;
+  }
+
+  .navbar .usuario {
+    display: contents;
+  }
+
+  .navbar .carrinho {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .navbar .nav-entrar,
+  .navbar .nav-sair {
+    order: 2;
+  }
+
+  .navbar .busca {
+    flex-basis: calc(100% - 130px);
+  }
+
+  .navbar .nav-secundario {
+    order: 4;
+  }
+
+  .navbar .carrinho,
+  .navbar .botao-voltar,
+  .navbar .botao-biblioteca,
+  .navbar .botao-sair {
+    padding: 9px 11px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rodape {
+    padding: 26px 16px 20px;
+  }
+
+  .rodape-conteudo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .rodape-sobre {
+    grid-column: 1 / -1;
+  }
+
+  .rodape-links a {
+    padding: 8px 0;
   }
 }
 

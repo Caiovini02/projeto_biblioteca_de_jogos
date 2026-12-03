@@ -342,8 +342,65 @@ button {
   position: relative;
   flex: 0 0 100%;
   height: 100%;
-  scroll-snap-align: start;
   scroll-margin-top: 80px;
+}
+
+.destaque-ima {
+  --destino: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  scroll-snap-align: start;
+}
+
+.destaque:last-child .destaque-ima {
+  --destino: calc(-100% * (var(--total) - 1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .destaque-ima {
+    animation: carrossel-girar 6s step-end infinite;
+  }
+
+  .destaque-link {
+    animation: carrossel-trocar 6s ease infinite;
+  }
+
+  .carrossel:has(:focus-visible) :is(.destaque-ima, .destaque-link) {
+    animation: none;
+  }
+}
+
+@media (hover: hover) {
+  .carrossel:hover :is(.destaque-ima, .destaque-link) {
+    animation: none;
+  }
+}
+
+@keyframes carrossel-girar {
+  0% {
+    left: 0;
+    scroll-snap-align: start;
+  }
+
+  75% {
+    left: var(--destino);
+    scroll-snap-align: start;
+  }
+
+  96% {
+    left: var(--destino);
+    scroll-snap-align: none;
+  }
+
+  98%,
+  100% {
+    left: 0;
+    scroll-snap-align: none;
+  }
 }
 
 .destaque-link {
@@ -475,6 +532,7 @@ button {
 }
 
 .carrossel-pontos a {
+  position: relative;
   width: 10px;
   height: 10px;
   border-radius: 99px;
@@ -482,17 +540,62 @@ button {
   transition: width 0.2s, background-color 0.2s;
 }
 
+.carrossel-pontos a::after {
+  content: "";
+  position: absolute;
+  inset: -15px -4px;
+}
+
 .carrossel-pontos a:hover {
   background: var(--texto-secundario);
 }
 
-.carrossel:not(:has(.destaque:target)) .carrossel-pontos a:first-child,
-.carrossel:has(#destaque-1:target) .carrossel-pontos a:nth-child(1),
-.carrossel:has(#destaque-2:target) .carrossel-pontos a:nth-child(2),
-.carrossel:has(#destaque-3:target) .carrossel-pontos a:nth-child(3),
-.carrossel:has(#destaque-4:target) .carrossel-pontos a:nth-child(4) {
-  width: 28px;
-  background: var(--destaque);
+@keyframes carrossel-trocar {
+  0%,
+  69% {
+    opacity: 1;
+    transform: none;
+  }
+
+  74.9% {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+
+  76% {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+
+  84%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (timeline-scope: --destaques) {
+  .carrossel {
+    timeline-scope: --destaques;
+  }
+
+  .carrossel-trilho {
+    scroll-timeline: --destaques inline;
+  }
+
+  .carrossel-pontos a {
+    --passo: calc(100% / max(var(--total) - 1, 1));
+    animation: ponto-ativo linear both;
+    animation-timeline: --destaques;
+    animation-range: calc(var(--passo) * (var(--posicao) - 1)) calc(var(--passo) * (var(--posicao) + 1));
+  }
+}
+
+@keyframes ponto-ativo {
+  50% {
+    width: 28px;
+    background: var(--destaque);
+  }
 }
 
 
@@ -557,6 +660,7 @@ button {
 .ranking h3 {
   font-size: 22px;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .ranking .m p {
@@ -801,19 +905,6 @@ img {
   display: none;
 }
 
-
-/*------------------------------Footer------------------------------*/
-footer {
-  margin-top: 24px;
-  padding: 28px 20px;
-  text-align: center;
-  color: var(--texto-secundario);
-  font-size: 13px;
-  background: var(--vidro);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
 /*--------------------Mensagens de sucesso/erro (estilo base em mensagens.css)--------------------*/
 main > .mensagens {
   margin-top: 16px;
@@ -835,6 +926,7 @@ main > .mensagens {
   .busca-jogos {
     order: 3;
     flex-basis: 100%;
+    min-width: 0;
     max-width: none;
     margin: 0;
   }
@@ -904,21 +996,85 @@ main > .mensagens {
   }
 
   main > section:not(.hero) {
-    padding: 14px 12px;
+    padding: 16px;
   }
 
   h2 {
     font-size: 27px;
   }
 
-  .hero {
-    height: 360px;
+  .hero,
+  .carrossel,
+  .carrossel-trilho,
+  .destaque,
+  .destaque-link {
+    height: auto;
+  }
+
+  .destaque {
+    display: flex;
   }
 
   .destaque-link {
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 16px;
-    padding: 22px 18px 44px;
+    flex: 1;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 28px 52px;
+  }
+
+  .destaque-titulo {
+    font-size: 40px;
+  }
+
+  .carrossel-seta {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .grid-promos {
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  }
+
+  .botao-editar {
+    padding: 8px 14px;
+  }
+
+  .sel,
+  .filtros {
+    width: 100%;
+  }
+
+  .filtros select,
+  .filtros .chip,
+  .btn-filtrar {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .filtros select {
+    padding: 8px;
+  }
+
+  .filtros select,
+  .filtros .chip,
+  .btn-filtrar {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  main > section:not(.hero) {
+    padding: 14px 12px;
+  }
+
+  .destaque-link {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 14px 50px;
   }
 
   .destaque .capa-vazia {
@@ -930,15 +1086,11 @@ main > .mensagens {
   }
 
   .destaque-titulo {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .destaque-descricao {
     font-size: 14px;
-  }
-
-  .carrossel-seta {
-    display: none;
   }
 
   .grid {
@@ -947,11 +1099,19 @@ main > .mensagens {
   }
 
   .grid-promos {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-jogo .info {
+    padding: 10px 12px 12px;
+  }
+
+  .ranking li {
+    gap: 10px;
   }
 
   .ranking li::before {
-    width: 26px;
+    width: 24px;
     font-size: 34px;
   }
 
@@ -960,25 +1120,48 @@ main > .mensagens {
     padding: 8px 12px 8px 8px;
   }
 
+  .ranking h3 {
+    font-size: 20px;
+  }
+
   .ranking .price {
     display: none;
   }
 
-  .sel {
-    width: 100%;
-  }
-
-  .sel select {
-    flex: 1 1 130px;
-  }
-
   .filtros {
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: 380px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
+  .filtros select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filtros .chip {
+    justify-content: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .btn-filtrar {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .filtros {
+    grid-auto-flow: dense;
+  }
+
+  #genero,
+  #sort {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 340px) {
+  .filtros {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
