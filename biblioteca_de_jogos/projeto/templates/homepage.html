@@ -75,8 +75,11 @@
             <a class="btn-criar" href="{{ url_for('cadastro') }}">Criar conta</a>
           {% endif %}
 
+          {% if escolha %}
+            <a href="#escolha">Escolha do momento</a>
+          {% endif %}
           <a href="#promos">Promoções</a>
-          <a href="#trending">Em alta</a>
+          <a href="#trending">Melhores Avaliações</a>
           <a href="#catalog">Catálogo</a>
         </nav>
       </aside>
@@ -88,8 +91,40 @@
       <div class="content">
         <main>
           {% include "_mensagens.html" %}
+          {% if escolha %}
+          <section class="escolha" id="escolha" aria-labelledby="escolha-titulo">
+            <img class="escolha-fundo" src="{{ url_for('static', filename=fundo_da_escolha) }}" alt="" />
+            <div class="escolha-conteudo">
+              <p class="escolha-rotulo">Escolha do momento</p>
+              <h2 id="escolha-titulo">{{ escolha.titulo }}</h2>
+              <p class="escolha-frase">{{ frase_da_escolha }}</p>
+              <p class="escolha-nota">{{ escolha.genero }} · {{ escolha.desenvolvedora }} · ★ {{ "%.1f"|format(escolha.avaliacao) }}</p>
+              <p class="escolha-descricao">{{ escolha.descricao }}</p>
+              <p class="escolha-preco">
+                {% if escolha.em_promocao %}
+                  <span class="desconto">-{{ escolha.desconto }}%</span>
+                  <s>{{ escolha.preco|moeda }}</s>
+                {% endif %}
+                <strong>{{ escolha.preco_final|moeda }}</strong>
+              </p>
+              <div class="escolha-acoes">
+                <a class="escolha-botao" href="{{ url_for('detalhes', jogo_id=escolha.id) }}">Ver jogo</a>
+                {% if escolha.id in carrinho_ids %}
+                  <a class="escolha-carrinho" href="#loja">✓ No carrinho</a>
+                {% else %}
+                  <form action="{{ url_for('adicionar_ao_carrinho', jogo_id=escolha.id) }}" method="post">
+                    <input type="hidden" name="next" value="{{ request.full_path }}#escolha" />
+                    <button class="escolha-carrinho" type="submit">Adicionar ao carrinho</button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+          {% endif %}
+
           {% if destaques %}
-          <section class="hero" id="hero" aria-label="Destaques">
+          <section class="hero" id="hero" aria-labelledby="hero-titulo">
+            <h2 id="hero-titulo">Em destaque</h2>
             <div class="carrossel" aria-roledescription="carrossel" style="--total: {{ destaques|length }}">
               <ul class="carrossel-trilho">
                 {% for jogo in destaques %}
@@ -97,12 +132,15 @@
                     <span class="destaque-ima" aria-hidden="true"></span>
                     <a class="destaque-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                       {% if jogo.capa %}
+                        <img class="destaque-fundo" src="{{ jogo.capa }}" alt="" />
+                      {% endif %}
+                      {% if jogo.capa %}
                         <img class="destaque-capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" />
                       {% else %}
                         <div class="destaque-capa capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</div>
                       {% endif %}
                       <div class="destaque-info">
-                        <p class="destaque-rotulo">Em destaque</p>
+                        <p class="destaque-rotulo">{% if jogo.ano %}Lançamento {{ jogo.ano }}{% else %}Em destaque{% endif %}</p>
                         <h3 class="destaque-titulo">{{ jogo.titulo }}</h3>
                         <p class="destaque-nota">{{ jogo.genero }} · ★ {{ "%.1f"|format(jogo.avaliacao) }}</p>
                         <p class="destaque-descricao">{{ jogo.descricao }}</p>
@@ -140,7 +178,7 @@
                 <article class="card-jogo card-promo">
                   <a class="card-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                     {% if jogo.capa %}
-                      <img class="capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" />
+                      <img class="capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" loading="lazy" />
                     {% else %}
                       <div class="capa capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</div>
                     {% endif %}
@@ -163,15 +201,15 @@
           </section>
           {% endif %}
 
-          {% if em_alta %}
+          {% if melhores_avaliacoes %}
           <section id="trending">
-            <h2>Jogos em alta</h2>
+            <h2>Melhores Avaliações</h2>
             <ol class="ranking">
-              {% for jogo in em_alta %}
+              {% for jogo in melhores_avaliacoes %}
                 <li>
                   <a class="ranking-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                     {% if jogo.capa %}
-                      <img class="capa-mini" src="{{ jogo.capa }}" alt="" />
+                      <img class="capa-mini" src="{{ jogo.capa }}" alt="" loading="lazy" />
                     {% else %}
                       <span class="capa-mini capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</span>
                     {% endif %}
@@ -232,7 +270,7 @@
                     {% endif %}
                     <a class="card-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
                     {% if jogo.capa %}
-                      <img class="capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" />
+                      <img class="capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" loading="lazy" />
                     {% else %}
                       <div class="capa capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</div>
                     {% endif %}

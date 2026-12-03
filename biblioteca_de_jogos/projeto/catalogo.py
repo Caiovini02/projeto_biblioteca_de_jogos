@@ -43,6 +43,11 @@ CAMPOS = [
     "descricao",
 ]
 
+QUANTIDADE_DE_DESTAQUES = 5
+ESCOLHA_DO_MOMENTO = 6
+FUNDO_DA_ESCOLHA = "img/escolha_gta_vi.jpg"
+FRASE_DA_ESCOLHA = "Depois de 13 anos, a volta da franquia mais antecipada do mundo."
+
 
 class JogoJaCadastrado(ValueError):
     pass
@@ -203,6 +208,10 @@ ORDENACAO_PADRAO = "rate"
 
 def normalizar_ordenacao(criterio):
     return criterio if criterio in ORDENACOES else ORDENACAO_PADRAO
+
+
+def ordenar_por_lancamento(jogos):
+    return sorted(jogos, key=lambda jogo: (-int(jogo.get("ano") or 0), jogo["id"]))
 
 
 def ordenar_jogos(jogos, criterio):
