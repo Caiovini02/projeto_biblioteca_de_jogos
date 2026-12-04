@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
   margin: 0;
+  
 }
 
 html {
@@ -803,6 +804,10 @@ button {
 
 
 /*------------------------------Catálogo------------------------------*/
+#catalog {
+  margin-top: 15px;
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -875,6 +880,7 @@ select:hover{
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  
 }
 
 .grid-promos {
@@ -1378,3 +1384,4 @@ main > .mensagens {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+

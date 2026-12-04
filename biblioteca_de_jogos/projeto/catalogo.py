@@ -181,6 +181,8 @@ def filtrar_por_genero(jogos, genero):
 def filtrar_por_preco(jogos, preco_maximo):
     if preco_maximo <= 0:
         return jogos
+    if preco_maximo == 999:
+        return [jogo for jogo in jogos if jogo["preco_final"] > 350]
     return [jogo for jogo in jogos if jogo["preco_final"] <= preco_maximo]
 
 

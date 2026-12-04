@@ -245,6 +245,8 @@
                   <option value="60"{% if preco_selecionado == 60 %} selected{% endif %}>Até R$ 60</option>
                   <option value="120"{% if preco_selecionado == 120 %} selected{% endif %}>Até R$ 120</option>
                   <option value="200"{% if preco_selecionado == 200 %} selected{% endif %}>Até R$ 200</option>
+                  <option value="350"{% if preco_selecionado == 350 %} selected{% endif %}>Até R$ 350</option>
+                  <option value="999"{% if preco_selecionado == 999 %} selected{% endif %}>Acima de R$ 350</option>
                   </select>
 
                   <select id="sort" name="ordem" aria-label="Ordenar">
@@ -301,10 +303,12 @@
               <p class="catalogo-vazio">Nenhum jogo encontrado para "{{ busca }}".</p>
             {% elif genero_selecionado %}
               <p class="catalogo-vazio">Nenhum jogo encontrado no gênero "{{ genero_selecionado }}".</p>
+            {% elif preco_selecionado == 999 %}
+              <p class="catalogo-vazio">Nenhuma promoção acima de R$ 350,00 no momento!</p>
             {% elif preco_selecionado %}
               <p class="catalogo-vazio">Nenhum jogo encontrado até {{ preco_selecionado|moeda }}.</p>
             {% elif promocoes_on %}
-            <p class="catalogo-vazio">Nenhum jogo em promoção no momento.</p>
+              <p class="catalogo-vazio">Nenhum jogo em promoção no momento.</p>
             {% else %}
               <p class="catalogo-vazio">Nenhum jogo cadastrado no catálogo ainda.</p>
             {% endif %}
