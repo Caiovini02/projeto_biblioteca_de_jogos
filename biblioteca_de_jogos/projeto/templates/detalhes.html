@@ -17,7 +17,7 @@
                placeholder="Buscar jogos" aria-label="Buscar jogos" />
     </form>
 
-    <a href="{{ url_for('homepage') }}" class="botao-voltar">Catálogo</a>
+    <a href="{{ url_for('homepage') }}" class="botao-voltar nav-catalogo">Catálogo</a>
 
      <a id="carrinho" class="carrinho" href="#loja" aria-label="Abrir carrinho ({{ carrinho_qtd }})">
         Carrinho <b id="carrinho-b">{{ carrinho_qtd }}</b>
@@ -31,12 +31,6 @@
 <main class="pagina">
 
     {% include "_mensagens.html" %}
-
-    <nav class="caminho-navegacao" aria-label="Navegação">
-        <a href="{{ url_for('homepage') }}">Catálogo</a>
-        <span>/</span>
-        <span>{{ jogo.titulo }}</span>
-    </nav>
 
     <article class="detalhes-jogo">
 
@@ -137,8 +131,4 @@
     </section>
 
 </main>
-
-<footer class="rodape">
-    <strong class="rodape-marca">Nimbox</strong>
-</footer>
 {% endblock %}

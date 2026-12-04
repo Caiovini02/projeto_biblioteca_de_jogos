@@ -29,6 +29,29 @@ from projeto import app
 
 CAMINHO_JOGOS = Path(__file__).resolve().parent.parent / "data" / "jogos.csv"
 
+CAMPOS = [
+    "id",
+    "titulo",
+    "genero",
+    "desenvolvedora",
+    "ano",
+    "preco",
+    "desconto",
+    "avaliacao",
+    "avaliacoes",
+    "capa",
+    "descricao",
+]
+
+QUANTIDADE_DE_DESTAQUES = 5
+ESCOLHA_DO_MOMENTO = 6
+FUNDO_DA_ESCOLHA = "img/escolha_gta_vi.jpg"
+FRASE_DA_ESCOLHA = "Depois de 13 anos, a volta da franquia mais antecipada do mundo."
+
+
+class JogoJaCadastrado(ValueError):
+    pass
+
 
 # /-------------------------Catálogo na homepage-------------------------\ 
 
@@ -56,11 +79,56 @@ def buscar_jogo_por_id(jogo_id):
     return None
 
 
-def carregar_jogos():
+def _carregar_registros():
     if not CAMINHO_JOGOS.exists():
         return []
     with CAMINHO_JOGOS.open(encoding="utf-8", newline="") as arquivo:
-        return [_converter(jogo) for jogo in csv.DictReader(arquivo)]
+        return list(csv.DictReader(arquivo))
+
+
+def _salvar_registros(registros):
+    CAMINHO_JOGOS.parent.mkdir(parents=True, exist_ok=True)
+    with CAMINHO_JOGOS.open("w", encoding="utf-8", newline="") as arquivo:
+        escritor = csv.DictWriter(
+            arquivo, fieldnames=CAMPOS, extrasaction="ignore", lineterminator="\n"
+        )
+        escritor.writeheader()
+        escritor.writerows(registros)
+
+
+def carregar_jogos():
+    return [_converter(jogo) for jogo in _carregar_registros()]
+
+
+def salvar_no_catalogo(dados):
+    registros = _carregar_registros()
+    titulo = _normalizar(dados["titulo"])
+    if any(
+        _normalizar(registro["titulo"]) == titulo and (registro.get("ano") or "") == dados["ano"]
+        for registro in registros
+    ):
+        raise JogoJaCadastrado(dados["titulo"])
+
+    novo = {
+        **dados,
+        "id": max((int(registro["id"]) for registro in registros), default=0) + 1,
+        "genero": localizar_genero(listar_generos(registros), dados["genero"]),
+        "preco": f"{float(dados['preco'].replace(',', '.')):.2f}",
+        "desconto": int(dados["desconto"]),
+        "avaliacao": 0,
+        "avaliacoes": 0,
+    }
+    _salvar_registros(registros + [novo])
+    return novo
+
+
+def remover_do_catalogo(jogo_id):
+    registros = _carregar_registros()
+    restantes = [registro for registro in registros if int(registro["id"]) != jogo_id]
+    if len(restantes) == len(registros):
+        return False
+    _salvar_registros(restantes)
+    return True
 
 
 # /-------------------------Busca por título-------------------------\ 
@@ -113,6 +181,8 @@ def filtrar_por_genero(jogos, genero):
 def filtrar_por_preco(jogos, preco_maximo):
     if preco_maximo <= 0:
         return jogos
+    if preco_maximo == 999:
+        return [jogo for jogo in jogos if jogo["preco_final"] > 350]
     return [jogo for jogo in jogos if jogo["preco_final"] <= preco_maximo]
 
 
@@ -140,6 +210,10 @@ ORDENACAO_PADRAO = "rate"
 
 def normalizar_ordenacao(criterio):
     return criterio if criterio in ORDENACOES else ORDENACAO_PADRAO
+
+
+def ordenar_por_lancamento(jogos):
+    return sorted(jogos, key=lambda jogo: (-int(jogo.get("ano") or 0), jogo["id"]))
 
 
 def ordenar_jogos(jogos, criterio):

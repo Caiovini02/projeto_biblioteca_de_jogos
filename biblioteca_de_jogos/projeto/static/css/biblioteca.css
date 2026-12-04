@@ -1,0 +1,308 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 15px/1.5 var(--f-texto);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--f-titulo);
+    text-wrap: balance;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    color: var(--texto);
+    background: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 12px 20px;
+    background: var(--vidro);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+}
+
+.busca {
+    flex: 1;
+    max-width: 360px;
+    margin-left: auto;
+}
+
+.busca input {
+    width: 100%;
+    padding: 9px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--fundo);
+    font: inherit;
+    color: var(--texto);
+}
+
+.busca input::placeholder {
+    color: var(--texto-secundario);
+    opacity: 0.8;
+}
+
+.busca input:focus {
+    outline: none;
+    border-color: var(--destaque-texto);
+}
+
+.botao-voltar,
+.botao-sair,
+.carrinho {
+    padding: 9px 14px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: var(--texto);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.botao-voltar:hover,
+.botao-sair:hover,
+.carrinho:hover {
+    border-color: var(--destaque-texto);
+    color: var(--destaque-texto);
+}
+
+.carrinho b {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-variant-numeric: tabular-nums;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nome-usuario {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagina {
+    flex: 1;
+    width: min(1100px, 90%);
+    margin: 24px auto 40px;
+}
+
+.caminho-navegacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.caminho-navegacao a {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.caminho-navegacao a:hover {
+    color: var(--destaque-texto);
+}
+
+.biblioteca {
+    padding: 24px;
+    border: 1px solid var(--vidro-borda);
+    border-radius: 14px;
+    background: var(--vidro);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.biblioteca h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    margin-bottom: 20px;
+    font-size: 40px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.biblioteca h1 small {
+    font: 400 27px/1 var(--f-script);
+    text-transform: none;
+    color: var(--script);
+}
+
+.biblioteca-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+    gap: 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.biblioteca-jogo {
+    display: flex;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--superficie);
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.biblioteca-jogo:hover,
+.biblioteca-jogo:focus-within {
+    border-color: var(--card-hover-borda);
+    box-shadow: var(--card-hover-sombra);
+    transform: translateY(-3px);
+}
+
+.biblioteca-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.biblioteca-capa {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.biblioteca-info {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px 14px;
+}
+
+.biblioteca-info h2 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.biblioteca-genero {
+    color: var(--rotulo);
+    font-size: 13px;
+}
+
+.biblioteca-desenvolvedora {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.biblioteca-vazia {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 36px 16px 44px;
+    text-align: center;
+}
+
+.biblioteca-vazia-simbolo {
+    width: 124px;
+    height: 96px;
+    margin-bottom: 8px;
+}
+
+.biblioteca-vazia h2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.biblioteca-vazia p {
+    max-width: 44ch;
+    color: var(--texto-secundario);
+}
+
+.biblioteca-explorar {
+    margin-top: 12px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-weight: 700;
+}
+
+.biblioteca-explorar:hover {
+    background: var(--destaque-hover);
+}
+
+@media (max-width: 900px) {
+    .pagina {
+        width: auto;
+        margin: 20px 16px 30px;
+    }
+
+    .biblioteca {
+        padding: 18px;
+    }
+
+    .biblioteca-jogos {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .biblioteca {
+        padding: 16px 12px;
+    }
+
+    .biblioteca h1 {
+        font-size: 32px;
+    }
+
+    .biblioteca-jogos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .biblioteca-info {
+        padding: 10px 12px 12px;
+    }
+}

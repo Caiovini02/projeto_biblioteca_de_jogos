@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Minha biblioteca | Nimbox{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}" />
+{% endblock %}
+
+{% block content %}
+{% set destino_catalogo = url_for('homepage') ~ '#catalog' %}
+<header class="navbar">
+    <a class="logo" href="{{ url_for('homepage') }}" aria-label="Nimbox, voltar ao catálogo">{% include "partials/logo.html" %}</a>
+
+    <form class="busca" role="search" action="{{ destino_catalogo }}" method="get">
+        <input id="search" name="busca" type="search"
+               placeholder="Buscar jogos" aria-label="Buscar jogos" />
+    </form>
+
+    <a href="{{ url_for('homepage') }}" class="botao-voltar nav-catalogo">Catálogo</a>
+
+    <a id="carrinho" class="carrinho" href="#loja" aria-label="Abrir carrinho ({{ carrinho_qtd }})">
+        Carrinho <b id="carrinho-b">{{ carrinho_qtd }}</b>
+    </a>
+
+    {% include "partials/usuario.html" %}
+</header>
+
+{% include "partials/loja.html" %}
+
+<main class="pagina">
+
+    {% include "_mensagens.html" %}
+
+    <nav class="caminho-navegacao" aria-label="Navegação">
+        <a href="{{ url_for('homepage') }}">Catálogo</a>
+        <span>/</span>
+        <span>Minha biblioteca</span>
+    </nav>
+
+    <section class="biblioteca" aria-labelledby="titulo-biblioteca">
+        <h1 id="titulo-biblioteca">
+            Minha biblioteca
+            {% if jogos %}<small>{{ jogos|length }} {{ "jogo" if jogos|length == 1 else "jogos" }}</small>{% endif %}
+        </h1>
+
+        {% if jogos %}
+            <ul class="biblioteca-jogos">
+                {% for jogo in jogos %}
+                    <li class="biblioteca-jogo">
+                        <a class="biblioteca-link" href="{{ url_for('detalhes', jogo_id=jogo.id) }}">
+                            {% if jogo.capa %}
+                                <img class="biblioteca-capa" src="{{ jogo.capa }}" alt="Capa de {{ jogo.titulo }}" />
+                            {% else %}
+                                <div class="biblioteca-capa capa-vazia" aria-hidden="true">{{ jogo.titulo|iniciais }}</div>
+                            {% endif %}
+                            <div class="biblioteca-info">
+                                <h2>{{ jogo.titulo }}</h2>
+                                <p class="biblioteca-genero">{{ jogo.genero }}{% if jogo.ano %} · {{ jogo.ano }}{% endif %}</p>
+                                {% if jogo.desenvolvedora %}
+                                    <p class="biblioteca-desenvolvedora">{{ jogo.desenvolvedora }}</p>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="biblioteca-vazia">
+                <svg class="biblioteca-vazia-simbolo" aria-hidden="true" focusable="false"><use href="#nb-simbolo" /></svg>
+                <h2>Sua biblioteca está vazia</h2>
+                <p>Você ainda não possui jogos. Quando tiver, eles aparecerão aqui.</p>
+                <a class="biblioteca-explorar" href="{{ destino_catalogo }}">Explorar o catálogo</a>
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+{% endblock %}

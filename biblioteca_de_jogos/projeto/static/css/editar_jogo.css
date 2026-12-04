@@ -153,6 +153,7 @@ a {
 .botao-salvar {
     background: var(--destaque);
     color: var(--sobre-destaque);
+    cursor: pointer;
 }
 
 .botao-cancelar:hover {
@@ -162,16 +163,6 @@ a {
 
 .botao-salvar:hover{
     background: var(--destaque-hover);
-}
-
-
-footer {
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-size: 13px;
-    background: var(--vidro);
-    backdrop-filter: blur(10px);
 }
 
 @media (max-width: 600px) {

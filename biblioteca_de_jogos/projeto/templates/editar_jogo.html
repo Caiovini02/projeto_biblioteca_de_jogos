@@ -28,95 +28,7 @@
         </p>
 
         <form class="edicao-form">
-            <div class="campo">
-                <label for="titulo">Título</label>
-                <input
-                    type="text"
-                    id="titulo"
-                    name="titulo"
-                    value="{{ jogo.titulo }}"
-                    required
-                />
-            </div>
-
-            <div class="campo">
-                <label for="genero">Gênero</label>
-                <input
-                    type="text"
-                    id="genero"
-                    name="genero"
-                    value="{{ jogo.genero }}"
-                    required
-                />
-            </div>
-
-            <div class="campo">
-                <label for="desenvolvedora">Desenvolvedora</label>
-                <input
-                    type="text"
-                    id="desenvolvedora"
-                    name="desenvolvedora"
-                    value="{{ jogo.desenvolvedora or '' }}"
-                />
-            </div>
-
-            <div class="campo">
-                <label for="ano">Ano de lançamento</label>
-                <input
-                    type="number"
-                    id="ano"
-                    name="ano"
-                    value="{{ jogo.ano or '' }}"
-                    min="1950"
-                    max="2100"
-                />
-            </div>
-
-            <div class="campo">
-                <label for="preco">Preço (R$)</label>
-                <input
-                    type="number"
-                    id="preco"
-                    name="preco"
-                    value="{{ jogo.preco }}"
-                    min="0"
-                    step="0.01"
-                    required
-                />
-            </div>
-
-            <div class="campo">
-                <label for="desconto">Desconto (%)</label>
-                <input
-                    type="number"
-                    id="desconto"
-                    name="desconto"
-                    value="{{ jogo.desconto }}"
-                    min="0"
-                    max="100"
-                    required
-                />
-            </div>
-
-            <div class="campo campo-completo">
-                <label for="capa">Caminho da capa</label>
-                <input
-                    type="text"
-                    id="capa"
-                    name="capa"
-                    value="{{ jogo.capa or '' }}"
-                />
-            </div>
-
-            <div class="campo campo-completo">
-                <label for="descricao">Descrição</label>
-                <textarea
-                    id="descricao"
-                    name="descricao"
-                    rows="5"
-                    required
-                >{{ jogo.descricao }}</textarea>
-            </div>
+            {% include "partials/campos_jogo.html" %}
 
             <div class="edicao-acoes campo-completo">
                 <a class="botao-cancelar" href="{{ url_for('homepage') }}">
@@ -130,8 +42,4 @@
         </form>
     </section>
 </main>
-
-<footer>
-    <strong class="rodape-marca">Nimbox</strong>
-</footer>
 {% endblock %}

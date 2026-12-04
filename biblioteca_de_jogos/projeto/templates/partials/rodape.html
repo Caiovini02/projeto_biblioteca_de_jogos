@@ -1,0 +1,34 @@
+<footer class="rodape">
+  <div class="rodape-conteudo">
+    <div class="rodape-sobre">
+      <a class="logo" href="{{ url_for('homepage') }}" aria-label="Nimbox, ir para o início">{% include "partials/logo.html" %}</a>
+      <p> 
+        João Pessoa - PB<br />
+        Entre em contato! <strong class="rodape-telefone">(83) 90013-2026</strong><br />
+        Ou, se preferir: <a class="rodape-email" href="mailto:nimbox.org@gmail.com">nimbox.org@gmail.com</a>
+      </p>
+    </div>
+
+    <nav class="rodape-links" aria-label="Loja">
+      <p class="rodape-titulo">Loja</p>
+      <a href="{{ url_for('homepage', _anchor='catalog') }}">Catálogo</a>
+      <a href="{{ url_for('homepage', _anchor='promos') }}">Promoções</a>
+      <a href="{{ url_for('homepage', _anchor='trending') }}">Melhores Avaliações</a>
+    </nav>
+
+    <nav class="rodape-links" aria-label="Sua conta">
+      <p class="rodape-titulo">Sua conta</p>
+      {% if usuario_logado %}
+        <a href="{{ url_for('biblioteca') }}">Minha biblioteca</a>
+        {% if eh_admin %}
+          <a href="{{ url_for('novo_jogo') }}">Adicionar jogo</a>
+        {% endif %}
+      {% else %}
+        <a href="{{ url_for('login') }}">Entrar</a>
+        <a href="{{ url_for('cadastro') }}">Criar conta</a>
+      {% endif %}
+    </nav>
+  </div>
+
+  <p class="rodape-aviso"><strong class="rodape-marca">Nimbox</strong> Todos os Direitos Reservados</p>
+</footer>

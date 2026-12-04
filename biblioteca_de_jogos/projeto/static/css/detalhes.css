@@ -134,6 +134,7 @@ img {
     white-space: nowrap;
 }
 
+.botao-biblioteca,
 .botao-sair {
     padding: 9px 14px;
     border-radius: 8px;
@@ -143,77 +144,17 @@ img {
     transition: border-color 0.15s, color 0.15s;
 }
 
+.botao-biblioteca:hover,
 .botao-sair:hover {
     border-color: var(--destaque-texto);
     color: var(--destaque-texto);
 }
 
 
-/*------------------------------Rodapé------------------------------*/
-.rodape {
-    margin-top: 40px;
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-size: 13px;
-    background: var(--vidro);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-}
-
-
-/*------------------------------Responsividade------------------------------*/
-@media (max-width: 900px) {
-
-    .navbar {
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px 16px;
-    }
-
-    .busca {
-        order: 3;
-        flex-basis: 100%;
-        max-width: none;
-        margin: 0;
-    }
-
-    .botao-voltar {
-        order: 2;
-        margin-left: auto;
-    }
-
-    .carrinho {
-        order: 2;
-        margin-left: 0;
-    }
-
-    .usuario {
-        order: 2;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .navbar {
-        gap: 8px;
-    }
-
-    .botao-voltar {
-        font-size: 13px;
-        padding: 8px 10px;
-    }
-
-    .nome-usuario {
-        display: none;
-    }
-}
-
-
 /*------------------------------Estrutura principal------------------------------*/
 .pagina {
     width: min(1100px, 90%);
-    margin: 24px auto 0;
+    margin: 24px auto 40px;
 }
 
 .caminho-navegacao {
@@ -562,6 +503,7 @@ a.botao-compra {
     font-size: 32px;
     font-weight: 800;
     font-style: italic;
+    line-height: 1.1;
     text-transform: uppercase;
 }
 
@@ -594,49 +536,70 @@ a.botao-compra {
 
 
 /*------------------------------Responsividade------------------------------*/
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
     .pagina {
         width: auto;
-        margin: 20px 16px 0;
+        margin: 20px 16px 30px;
     }
 
     .detalhes-jogo {
-        grid-template-columns: 1fr;
         gap: 24px;
-        padding: 16px 14px;
+        padding: 18px;
     }
 
-    .galeria-jogo {
-        max-width: 420px;
-        width: 100%;
-        margin: 0 auto;
+    .conteudo-jogo h1 {
+        font-size: 40px;
+    }
+
+    .secao-avaliacoes {
+        padding: 18px;
     }
 
     .cabecalho-secao h2 {
         font-size: 26px;
     }
+}
+
+@media (max-width: 600px) {
+
+    .detalhes-jogo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 16px 14px;
+    }
+
+    .galeria-jogo {
+        width: min(240px, 100%);
+        margin: 0 auto;
+    }
+
+    .conteudo-jogo h1 {
+        font-size: 34px;
+    }
+
+    .caixa-compra {
+        padding: 16px;
+    }
 
     .secao-avaliacoes {
         padding: 16px 14px;
     }
-}
 
-@media (max-width: 480px) {
+    .cabecalho-secao {
+        gap: 2px 15px;
+    }
 
     .texto-imagem {
         font-size: 72px;
     }
 
-    .miniatura {
-        font-size: 12px;
-    }
-
     .lista-informacoes p {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .cartao-avaliacao {
         flex-wrap: wrap;
+        padding: 14px 16px;
     }
 }
