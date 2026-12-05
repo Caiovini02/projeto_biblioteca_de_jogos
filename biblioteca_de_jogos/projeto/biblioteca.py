@@ -8,6 +8,8 @@ CAMINHO_BIBLIOTECA = Path(__file__).resolve().parent.parent / "data" / "bibliote
 CAMPOS = ["usuario_id", "jogo_id"]
 
 
+# /-------------------------Funcionalidades da Biblioteca-------------------------\ 
+
 def _carregar_registros():
     if not CAMINHO_BIBLIOTECA.exists():
         return []

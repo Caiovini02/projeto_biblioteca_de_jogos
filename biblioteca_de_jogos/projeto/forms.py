@@ -23,13 +23,14 @@ _FORMATO_DESCONTO = re.compile(r"[0-9]{1,3}")
 _INICIOS_DE_CAPA = ("/static/", "http://", "https://")
 
 
+# /-------------------------Formulário de cadastro-------------------------\ 
+
 def _vazio(valor):
     """True se o campo não foi enviado ou só tem espaços."""
     return not valor or not valor.strip()
 
 
 def validar_cadastro(nome, email, senha, confirmacao):
-    """Retorna a lista de erros do formulário de cadastro (vazia se estiver ok)"""
     erros = []
 
     if _vazio(nome):
@@ -52,6 +53,8 @@ def validar_cadastro(nome, email, senha, confirmacao):
 
     return erros
 
+
+# /-------------------------Formulário de Jogo-------------------------\ 
 
 def ler_jogo(formulario):
     return {campo: " ".join(formulario.get(campo, "").split()) for campo in CAMPOS_JOGO}

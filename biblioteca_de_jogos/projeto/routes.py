@@ -46,6 +46,7 @@ from projeto.carrinho import (
 
 from projeto.biblioteca import carregar_biblioteca
 
+
 # /-------------------------Routes na homepage-------------------------\ 
 
 @app.route("/")
@@ -91,6 +92,7 @@ def detalhes(jogo_id):
         abort(404)
     return render_template("detalhes.html", jogo=jogo)
 
+
 @app.route("/admin/jogos/novo", methods=["GET", "POST"])
 @admin_obrigatorio
 def novo_jogo():
@@ -123,6 +125,7 @@ def editar_jogo(jogo_id):
 
 
 # /-------------------------Routes do carrinho (loja)-------------------------\ 
+
 @app.route("/carrinho/adicionar/<int:jogo_id>", methods=["POST"])
 def adicionar_ao_carrinho(jogo_id):
     destino = destino_seguro(request.form.get("next"), url_for("homepage"))
@@ -160,12 +163,13 @@ def comprar():
     if not itens:
         flash("Seu carrinho está vazio.", "erro")
         return redirect(url_for("homepage"))
-
-    
+  
     esvaziar()
     flash("Compra realizada com sucesso!", "compra")
     return redirect(url_for("homepage"))
 
+
+# /-------------------------Route da biblioteca-------------------------\ 
 
 @app.route("/biblioteca")
 @login_obrigatorio
@@ -173,7 +177,7 @@ def biblioteca():
     return render_template("biblioteca.html", jogos=carregar_biblioteca(g.usuario["id"]))
 
 
-# /-------------------------Routes de autenticação-------------------------\ 
+# /-------------------------Route de autenticação-------------------------\ 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
