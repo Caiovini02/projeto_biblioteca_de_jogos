@@ -8,6 +8,7 @@ from projeto.catalogo import (
     FUNDO_DA_ESCOLHA,
     QUANTIDADE_DE_DESTAQUES,
     JogoJaCadastrado,
+    atualizar_no_catalogo,
     buscar_jogo_por_id,
     buscar_por_titulo,
     carregar_jogos,
@@ -113,12 +114,29 @@ def novo_jogo():
     return render_template("novo_jogo.html", jogo=jogo)
 
 
-@app.route("/admin/jogos/<int:jogo_id>/editar")
+@app.route("/admin/jogos/<int:jogo_id>/editar", methods=["GET", "POST"])
 @admin_obrigatorio
 def editar_jogo(jogo_id):
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
         abort(404)
+
+    if request.method == "POST":
+        dados = ler_jogo(request.form)
+        erros = validar_jogo(dados)
+        if not erros:
+            try:
+                atualizar_no_catalogo(jogo_id, dados)
+            except JogoJaCadastrado:
+                erros.append("Já existe um jogo com esse título e ano no catálogo.")
+            else:
+                flash(f"{dados['titulo']} foi atualizado.", "sucesso")
+                return redirect(url_for("detalhes", jogo_id=jogo_id))
+
+        for erro in erros:
+            flash(erro, "erro")
+        jogo = {**jogo, **dados}
+
     return render_template("editar_jogo.html", jogo=jogo)
 
 
