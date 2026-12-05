@@ -143,9 +143,11 @@ button {
   overflow: auto;
   padding: 6px 16px 10px;
   background: var(--superficie);
-  border-right: 1px solid var(--borda);
-  border-bottom: 1px solid var(--borda);
-  border-radius: 0 0 8px 0;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 0 14px 14px 0;
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .side nav {
