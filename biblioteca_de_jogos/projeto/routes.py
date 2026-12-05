@@ -161,14 +161,9 @@ def comprar():
         flash("Seu carrinho está vazio.", "erro")
         return redirect(url_for("homepage"))
 
-    quantidade = len(itens)
-    total = calcular_total(itens)["total"]
+    
     esvaziar()
-    flash(
-        f"Compra realizada! {quantidade} {'jogo' if quantidade == 1 else 'jogos'}, "
-        f"total de {moeda(total)}.",
-        "sucesso",
-    )
+    flash("Compra realizada com sucesso!", "compra")
     return redirect(url_for("homepage"))
 
 

@@ -1,7 +1,8 @@
 {% with mensagens = get_flashed_messages(with_categories=true) %}
-  {% if mensagens %}
+  {% set comuns = mensagens | rejectattr(0, "equalto", "compra") | list %}
+  {% if comuns %}
     <ul class="mensagens" role="status" aria-live="polite">
-      {% for categoria, mensagem in mensagens %}
+      {% for categoria, mensagem in comuns %}
         <li class="mensagem mensagem-{{ categoria }}">{{ mensagem }}</li>
       {% endfor %}
     </ul>
