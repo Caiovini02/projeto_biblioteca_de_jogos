@@ -128,24 +128,6 @@ img {
     margin: 24px auto 40px;
 }
 
-.caminho-navegacao {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    color: var(--texto-secundario);
-    font-size: 14px;
-}
-
-.caminho-navegacao a {
-    color: var(--texto);
-    font-weight: 600;
-}
-
-.caminho-navegacao a:hover {
-    color: var(--destaque-texto);
-}
-
 .biblioteca {
     padding: 24px;
     border: 1px solid var(--vidro-borda);

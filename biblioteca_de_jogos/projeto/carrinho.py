@@ -68,7 +68,7 @@ def calcular_total(itens):
     }
 
 
-# /-------------------------Redirecionamento seguro-------------------------\ 
+# /-------------------------Redirecionamento-------------------------\ 
 
 def destino_seguro(destino, padrao):
     if not destino or "\\" in destino or any(ord(c) < 32 for c in destino):

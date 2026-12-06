@@ -17,11 +17,11 @@
 {% block css %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}" />
-<link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}"
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}"/>
 {% endblock %}
 
 {% block content %}
-
+    {% include "_compra.html" %}
     <!------------------------------Menu principal------------------------------>
 
     <header class="navbar">
@@ -67,7 +67,7 @@
             {% if eh_admin %}
               <a class="btn-novo-jogo" href="{{ url_for('novo_jogo') }}">Adicionar jogo</a>
             {% endif %}
-            <a href="{{ url_for('biblioteca') }}">Minha biblioteca</a>
+            <a class="btn-biblioteca" href="{{ url_for('biblioteca') }}">Minha biblioteca</a>
           {% else %}
 
             <p class="side-texto">Entre para avaliar jogos, comprar e ver sua biblioteca</p>

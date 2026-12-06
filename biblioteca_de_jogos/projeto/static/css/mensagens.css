@@ -1,4 +1,5 @@
 /*-------------------------Mensagens de sucesso e erro (flash), usadas em todas as páginas-------------------------*/
+
 .mensagens {
   display: grid;
   gap: 8px;
@@ -19,7 +20,63 @@
   border-color: var(--destaque);
 }
 
+.mensagem-info {
+  border-color: var(--destaque-texto);
+}
+
 .mensagem-erro {
   border-color: var(--perigo);
   color: var(--perigo);
+}
+
+
+/*-------------------------Mensagem de compra, no meio da tela-------------------------*/
+.flash-compra {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 200; 
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px 28px;
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--destaque);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: 700 22px/1.3 var(--f-texto);
+  text-align: center;
+  box-shadow: 0 24px 60px -20px rgba(59, 20, 107, 0.6);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: compra-surge 0.3s ease-out, compra-some 0.4s ease-in 3s forwards;
+}
+
+.flash-compra::before {
+  content: "✓";
+  display: block;
+  margin-bottom: 8px;
+  color: var(--destaque-texto);
+  font-size: 40px;
+  line-height: 1;
+}
+
+@keyframes compra-surge {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes compra-some {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-compra {
+    animation: compra-some 0.01s linear 4s forwards;
+  }
 }

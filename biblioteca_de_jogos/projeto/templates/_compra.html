@@ -1,0 +1,3 @@
+{% for mensagem in get_flashed_messages(category_filter=["compra"]) %}
+  <div class="flash-compra" role="status" aria-live="polite">{{ mensagem }}</div>
+{% endfor %}

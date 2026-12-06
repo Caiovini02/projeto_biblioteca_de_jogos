@@ -64,9 +64,6 @@ def carregar_usuario_logado():
 
 # /-------------------------Identificação do perfil-------------------------\ 
 
-# O perfil vem do usuário carregado do CSV (g.usuario), nunca do cookie nem de
-# formulário. Valor ausente ou desconhecido vale como usuário comum.
-
 def obter_perfil(usuario):
     if usuario is None:
         return None
@@ -91,9 +88,6 @@ def login_obrigatorio(view):
 
 
 # /-------------------------Permissões administrativas-------------------------\ 
-
-# Sem login, chama a funcao (login_obrigatorio).
-# caso nao seja administrador, volta para a homepage com um aviso.
 
 def admin_obrigatorio(view):
     @wraps(view)

@@ -53,6 +53,7 @@ from projeto.biblioteca import (
     salvar_na_biblioteca,
 )
 
+
 # /-------------------------Routes na homepage-------------------------\ 
 
 @app.route("/")
@@ -98,6 +99,7 @@ def detalhes(jogo_id):
         abort(404)
     na_biblioteca = g.usuario is not None and jogo_id in ids_na_biblioteca(g.usuario["id"])
     return render_template("detalhes.html", jogo=jogo, na_biblioteca=na_biblioteca)
+
 
 @app.route("/admin/jogos/novo", methods=["GET", "POST"])
 @admin_obrigatorio
@@ -162,6 +164,7 @@ def excluir_jogo(jogo_id):
 
 
 # /-------------------------Routes do carrinho (loja)-------------------------\ 
+
 @app.route("/carrinho/adicionar/<int:jogo_id>", methods=["POST"])
 def adicionar_ao_carrinho(jogo_id):
     destino = destino_seguro(request.form.get("next"), url_for("homepage"))
@@ -199,17 +202,13 @@ def comprar():
     if not itens:
         flash("Seu carrinho está vazio.", "erro")
         return redirect(url_for("homepage"))
-
-    quantidade = len(itens)
-    total = calcular_total(itens)["total"]
+  
     esvaziar()
-    flash(
-        f"Compra realizada! {quantidade} {'jogo' if quantidade == 1 else 'jogos'}, "
-        f"total de {moeda(total)}.",
-        "sucesso",
-    )
+    flash("Compra realizada com sucesso!", "compra")
     return redirect(url_for("homepage"))
 
+
+# /-------------------------Route da biblioteca-------------------------\ 
 
 @app.route("/biblioteca")
 @login_obrigatorio
