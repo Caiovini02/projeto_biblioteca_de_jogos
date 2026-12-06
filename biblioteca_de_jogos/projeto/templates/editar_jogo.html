@@ -33,6 +33,10 @@
             {% include "partials/campos_jogo.html" %}
 
             <div class="edicao-acoes campo-completo">
+                <a class="botao-excluir" href="#confirmar-exclusao">
+                    Excluir jogo
+                </a>
+
                 <a class="botao-cancelar" href="{{ url_for('homepage') }}">
                     Cancelar
                 </a>
@@ -43,5 +47,18 @@
             </div>
         </form>
     </section>
+
+    {# Confirmação sem JavaScript: o link "Excluir jogo" aponta para este id e o CSS (:target) mostra a janela #}
+    <div class="confirmacao" id="confirmar-exclusao" role="dialog" aria-labelledby="titulo-exclusao">
+        <div class="confirmacao-janela">
+            <h2 id="titulo-exclusao">Excluir {{ jogo.titulo }}?</h2>
+            <p>O jogo sairá do catálogo e das bibliotecas dos usuários. Não dá para desfazer.</p>
+
+            <form class="edicao-acoes" action="{{ url_for('excluir_jogo', jogo_id=jogo.id) }}" method="post">
+                <a class="botao-cancelar" href="#titulo-edicao">Cancelar</a>
+                <button class="botao-confirmar-exclusao" type="submit">Confirmar exclusão</button>
+            </form>
+        </div>
+    </div>
 </main>
 {% endblock %}

@@ -22,6 +22,7 @@ from projeto.catalogo import (
     normalizar_ordenacao,
     ordenar_jogos,
     ordenar_por_lancamento,
+    remover_do_catalogo,
     salvar_no_catalogo,
 )
 
@@ -45,7 +46,12 @@ from projeto.carrinho import (
     remover_jogo,
 )
 
-from projeto.biblioteca import carregar_biblioteca, salvar_na_biblioteca
+from projeto.biblioteca import (
+    carregar_biblioteca,
+    ids_na_biblioteca,
+    remover_das_bibliotecas,
+    salvar_na_biblioteca,
+)
 
 # /-------------------------Routes na homepage-------------------------\ 
 
@@ -90,7 +96,8 @@ def detalhes(jogo_id):
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
         abort(404)
-    return render_template("detalhes.html", jogo=jogo)
+    na_biblioteca = g.usuario is not None and jogo_id in ids_na_biblioteca(g.usuario["id"])
+    return render_template("detalhes.html", jogo=jogo, na_biblioteca=na_biblioteca)
 
 @app.route("/admin/jogos/novo", methods=["GET", "POST"])
 @admin_obrigatorio
@@ -138,6 +145,19 @@ def editar_jogo(jogo_id):
         jogo = {**jogo, **dados}
 
     return render_template("editar_jogo.html", jogo=jogo)
+
+
+@app.route("/admin/jogos/<int:jogo_id>/excluir", methods=["POST"])
+@admin_obrigatorio
+def excluir_jogo(jogo_id):
+    """Exclui um jogo do catálogo e das bibliotecas (#126 e #127)."""
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        abort(404)
+    remover_do_catalogo(jogo_id)
+    remover_das_bibliotecas(jogo_id)
+    flash(f"{jogo['titulo']} foi excluído do catálogo.", "sucesso")
+    return redirect(url_for("homepage"))
 
 
 # /-------------------------Routes do carrinho (loja)-------------------------\ 

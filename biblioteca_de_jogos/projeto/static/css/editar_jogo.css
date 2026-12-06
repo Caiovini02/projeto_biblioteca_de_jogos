@@ -165,6 +165,56 @@ a {
     background: var(--destaque-hover);
 }
 
+/*------------------------------Exclusão do jogo e janela de confirmação------------------------------*/
+.botao-excluir,
+.botao-confirmar-exclusao {
+    padding: 11px 18px;
+    border: 1px solid var(--perigo);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.botao-excluir {
+    margin-right: auto;
+    color: var(--perigo);
+}
+
+.botao-excluir:hover,
+.botao-confirmar-exclusao {
+    background: var(--perigo);
+    color: #fff;
+}
+
+.confirmacao {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    place-items: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.confirmacao:target {
+    display: grid;
+}
+
+.confirmacao-janela {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+.confirmacao-janela p {
+    margin: 10px 0 18px;
+    color: var(--texto-secundario);
+}
+
 @media (max-width: 600px) {
     .edicao-card {
         padding: 24px 18px;

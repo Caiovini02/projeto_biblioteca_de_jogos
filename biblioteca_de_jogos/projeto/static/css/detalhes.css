@@ -438,13 +438,15 @@ a.botao-compra {
     text-align: center;
 }
 
-.botao-compra.no-carrinho:not(:disabled) {
+.botao-compra.no-carrinho:not(:disabled),
+.botao-compra.na-biblioteca:not(:disabled) {
     border: 1px solid var(--borda);
     background: transparent;
     color: var(--destaque-texto);
 }
 
-.botao-compra.no-carrinho:hover {
+.botao-compra.no-carrinho:hover,
+.botao-compra.na-biblioteca:hover {
     border-color: var(--destaque-texto);
 }
 

@@ -43,6 +43,14 @@ def salvar_na_biblioteca(usuario_id, jogo_id):
     return True
 
 
+def remover_das_bibliotecas(jogo_id):
+    """Tira o jogo da biblioteca de todos os usuários, usado na exclusão do catálogo."""
+    registros = _carregar_registros()
+    restantes = [registro for registro in registros if registro["jogo_id"] != jogo_id]
+    if len(restantes) != len(registros):
+        _salvar_registros(restantes)
+
+
 def carregar_biblioteca(usuario_id):
     por_id = {jogo["id"]: jogo for jogo in carregar_jogos()}
     return [por_id[i] for i in ids_na_biblioteca(usuario_id) if i in por_id]
