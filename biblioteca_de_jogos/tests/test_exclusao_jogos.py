@@ -78,9 +78,18 @@ class TesteExclusaoDeJogos(TesteComAdmin):
         self.assertEqual(self.cliente.get(URL).status_code, 405)
         self.assertEqual(self.ids_do_catalogo(), [1, 2, 3])
 
-    def test_jogo_inexistente_retorna_404(self):
+    def test_jogo_inexistente_mostra_mensagem_e_nao_apaga_nada(self):
+        """#129: informa quando a exclusão não pode ser realizada."""
+        biblioteca.salvar_na_biblioteca(self.ana["id"], 1)
         self.entrar_como_admin()
-        self.assertEqual(self.cliente.post("/admin/jogos/99/excluir").status_code, 404)
+        resposta = self.cliente.post("/admin/jogos/99/excluir")
+        self.assertEqual(resposta.headers["Location"], "/")
+        self.assertIn(
+            "Não foi possível excluir: esse jogo não está mais no catálogo.",
+            self.cliente.get("/").text,
+        )
+        self.assertEqual(self.ids_do_catalogo(), [1, 2, 3])
+        self.assertEqual(biblioteca.ids_na_biblioteca(self.ana["id"]), [1])
 
     def test_excluir_a_escolha_do_momento_nao_quebra_a_homepage(self):
         self.entrar_como_admin()

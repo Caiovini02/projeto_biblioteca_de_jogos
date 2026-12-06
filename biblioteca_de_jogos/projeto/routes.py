@@ -150,10 +150,11 @@ def editar_jogo(jogo_id):
 @app.route("/admin/jogos/<int:jogo_id>/excluir", methods=["POST"])
 @admin_obrigatorio
 def excluir_jogo(jogo_id):
-    """Exclui um jogo do catálogo e das bibliotecas (#126 e #127)."""
+    """Exclui um jogo do catálogo e das bibliotecas (#126, #127 e #129)."""
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
-        abort(404)
+        flash("Não foi possível excluir: esse jogo não está mais no catálogo.", "erro")
+        return redirect(url_for("homepage"))
     remover_do_catalogo(jogo_id)
     remover_das_bibliotecas(jogo_id)
     flash(f"{jogo['titulo']} foi excluído do catálogo.", "sucesso")
