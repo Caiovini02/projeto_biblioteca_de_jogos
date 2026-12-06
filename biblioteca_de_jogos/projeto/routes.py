@@ -45,7 +45,7 @@ from projeto.carrinho import (
     remover_jogo,
 )
 
-from projeto.biblioteca import carregar_biblioteca
+from projeto.biblioteca import carregar_biblioteca, salvar_na_biblioteca
 
 # /-------------------------Routes na homepage-------------------------\ 
 
@@ -194,6 +194,21 @@ def comprar():
 @login_obrigatorio
 def biblioteca():
     return render_template("biblioteca.html", jogos=carregar_biblioteca(g.usuario["id"]))
+
+
+@app.route("/biblioteca/adicionar/<int:jogo_id>", methods=["POST"])
+@login_obrigatorio
+def adicionar_a_biblioteca(jogo_id):
+    """Inclui um jogo na biblioteca do usuário logado (#120 e #121)."""
+    destino = destino_seguro(request.form.get("next"), url_for("biblioteca"))
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        flash("Esse jogo não está mais no catálogo.", "erro")
+    elif salvar_na_biblioteca(g.usuario["id"], jogo_id):
+        flash(f"{jogo['titulo']} foi adicionado à sua biblioteca.", "sucesso")
+    else:
+        flash(f"{jogo['titulo']} já está na sua biblioteca.", "info")
+    return redirect(destino)
 
 
 # /-------------------------Routes de autenticação-------------------------\ 
