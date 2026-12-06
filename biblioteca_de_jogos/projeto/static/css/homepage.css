@@ -4,8 +4,14 @@
   
 }
 
+/* Altura da barra do topo: usada pelo menu lateral e pelos links para seções */
+:root {
+  --altura-nav: 68px;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-nav);
 }
 
 body {
@@ -73,7 +79,8 @@ button {
 }
 
 .navbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -137,15 +144,18 @@ button {
 
 .side {
   position: sticky;
-  top: 0;
+  top: var(--altura-nav);
+  max-height: calc(100vh - var(--altura-nav));
   width: 272px;
   flex: none;
   overflow: auto;
   padding: 6px 16px 10px;
   background: var(--superficie);
-  border-right: 1px solid var(--borda);
-  border-bottom: 1px solid var(--borda);
-  border-radius: 0 0 8px 0;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 0 14px 14px 0;
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .side nav {
@@ -461,7 +471,7 @@ button {
   position: relative;
   flex: 0 0 100%;
   height: 100%;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 12px;
 }
 
 .destaque-ima {
@@ -1046,6 +1056,11 @@ main > .mensagens {
 
 /*------------------------------Responsividade------------------------------*/
 @media (max-width: 900px) {
+  /* No celular a busca vai para uma segunda linha e a barra fica mais alta */
+  :root {
+    --altura-nav: 119px;
+  }
+
   .menu-lateral {
     display: block;
   }
@@ -1218,6 +1233,11 @@ main > .mensagens {
 }
 
 @media (max-width: 600px) {
+  /* O nimbox.css usa position: relative nesta largura; aqui a barra continua fixa */
+  body .navbar {
+    position: sticky;
+  }
+
   main > section:not(.hero, .escolha) {
     padding: 14px 12px;
   }

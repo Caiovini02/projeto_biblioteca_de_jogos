@@ -107,6 +107,14 @@
                         <button class="botao-compra" type="submit">Adicionar ao carrinho</button>
                     </form>
                 {% endif %}
+                {% if na_biblioteca %}
+                    <a class="botao-compra na-biblioteca" href="{{ url_for('biblioteca') }}">✓ Na sua biblioteca</a>
+                {% elif usuario_logado %}
+                    <form class="form-compra" action="{{ url_for('adicionar_a_biblioteca', jogo_id=jogo.id) }}" method="post">
+                        <input type="hidden" name="next" value="{{ request.full_path }}" />
+                        <button class="botao-compra na-biblioteca" type="submit">Adicionar à biblioteca</button>
+                    </form>
+                {% endif %}
             </section>
 
         </section>

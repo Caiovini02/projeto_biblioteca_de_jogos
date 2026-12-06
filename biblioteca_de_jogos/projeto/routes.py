@@ -8,6 +8,7 @@ from projeto.catalogo import (
     FUNDO_DA_ESCOLHA,
     QUANTIDADE_DE_DESTAQUES,
     JogoJaCadastrado,
+    atualizar_no_catalogo,
     buscar_jogo_por_id,
     buscar_por_titulo,
     carregar_jogos,
@@ -21,6 +22,7 @@ from projeto.catalogo import (
     normalizar_ordenacao,
     ordenar_jogos,
     ordenar_por_lancamento,
+    remover_do_catalogo,
     salvar_no_catalogo,
 )
 
@@ -44,7 +46,12 @@ from projeto.carrinho import (
     remover_jogo,
 )
 
-from projeto.biblioteca import carregar_biblioteca
+from projeto.biblioteca import (
+    carregar_biblioteca,
+    ids_na_biblioteca,
+    remover_das_bibliotecas,
+    salvar_na_biblioteca,
+)
 
 
 # /-------------------------Routes na homepage-------------------------\ 
@@ -90,7 +97,8 @@ def detalhes(jogo_id):
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
         abort(404)
-    return render_template("detalhes.html", jogo=jogo)
+    na_biblioteca = g.usuario is not None and jogo_id in ids_na_biblioteca(g.usuario["id"])
+    return render_template("detalhes.html", jogo=jogo, na_biblioteca=na_biblioteca)
 
 
 @app.route("/admin/jogos/novo", methods=["GET", "POST"])
@@ -115,13 +123,44 @@ def novo_jogo():
     return render_template("novo_jogo.html", jogo=jogo)
 
 
-@app.route("/admin/jogos/<int:jogo_id>/editar")
+@app.route("/admin/jogos/<int:jogo_id>/editar", methods=["GET", "POST"])
 @admin_obrigatorio
 def editar_jogo(jogo_id):
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
         abort(404)
+
+    if request.method == "POST":
+        dados = ler_jogo(request.form)
+        erros = validar_jogo(dados)
+        if not erros:
+            try:
+                atualizar_no_catalogo(jogo_id, dados)
+            except JogoJaCadastrado:
+                erros.append("Já existe um jogo com esse título e ano no catálogo.")
+            else:
+                flash(f"{dados['titulo']} foi atualizado.", "sucesso")
+                return redirect(url_for("detalhes", jogo_id=jogo_id))
+
+        for erro in erros:
+            flash(erro, "erro")
+        jogo = {**jogo, **dados}
+
     return render_template("editar_jogo.html", jogo=jogo)
+
+
+@app.route("/admin/jogos/<int:jogo_id>/excluir", methods=["POST"])
+@admin_obrigatorio
+def excluir_jogo(jogo_id):
+    """Exclui um jogo do catálogo e das bibliotecas (#126, #127 e #129)."""
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        flash("Não foi possível excluir: esse jogo não está mais no catálogo.", "erro")
+        return redirect(url_for("homepage"))
+    remover_do_catalogo(jogo_id)
+    remover_das_bibliotecas(jogo_id)
+    flash(f"{jogo['titulo']} foi excluído do catálogo.", "sucesso")
+    return redirect(url_for("homepage"))
 
 
 # /-------------------------Routes do carrinho (loja)-------------------------\ 
@@ -177,7 +216,22 @@ def biblioteca():
     return render_template("biblioteca.html", jogos=carregar_biblioteca(g.usuario["id"]))
 
 
-# /-------------------------Route de autenticação-------------------------\ 
+@app.route("/biblioteca/adicionar/<int:jogo_id>", methods=["POST"])
+@login_obrigatorio
+def adicionar_a_biblioteca(jogo_id):
+    """Inclui um jogo na biblioteca do usuário logado (#120 e #121)."""
+    destino = destino_seguro(request.form.get("next"), url_for("biblioteca"))
+    jogo = buscar_jogo_por_id(jogo_id)
+    if jogo is None:
+        flash("Esse jogo não está mais no catálogo.", "erro")
+    elif salvar_na_biblioteca(g.usuario["id"], jogo_id):
+        flash(f"{jogo['titulo']} foi adicionado à sua biblioteca.", "sucesso")
+    else:
+        flash(f"{jogo['titulo']} já está na sua biblioteca.", "info")
+    return redirect(destino)
+
+
+# /-------------------------Routes de autenticação-------------------------\ 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():

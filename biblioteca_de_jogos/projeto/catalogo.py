@@ -122,6 +122,34 @@ def salvar_no_catalogo(dados):
     return novo
 
 
+def atualizar_no_catalogo(jogo_id, dados):
+    """Grava as alterações de um jogo (#106). Retorna None se o id não existir."""
+    registros = _carregar_registros()
+    outros = [registro for registro in registros if int(registro["id"]) != jogo_id]
+    if len(outros) == len(registros):
+        return None
+
+    titulo = _normalizar(dados["titulo"])
+    if any(
+        _normalizar(registro["titulo"]) == titulo and (registro.get("ano") or "") == dados["ano"]
+        for registro in outros
+    ):
+        raise JogoJaCadastrado(dados["titulo"])
+
+    atual = next(registro for registro in registros if int(registro["id"]) == jogo_id)
+    atual.update(
+        {
+            **dados,
+            "id": jogo_id,
+            "genero": localizar_genero(listar_generos(outros), dados["genero"]),
+            "preco": f"{float(dados['preco'].replace(',', '.')):.2f}",
+            "desconto": int(dados["desconto"]),
+        }
+    )
+    _salvar_registros(registros)
+    return atual
+
+
 def remover_do_catalogo(jogo_id):
     registros = _carregar_registros()
     restantes = [registro for registro in registros if int(registro["id"]) != jogo_id]
