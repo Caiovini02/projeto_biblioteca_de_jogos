@@ -12,7 +12,7 @@ O visitante poderá criar uma conta, realizar login, consultar o catálogo de jo
 O administrador será responsável pelo gerenciamento do catálogo de jogos, podendo cadastrar novos títulos, editar informações existentes e remover jogos. Essas operações serão restritas a contas autorizadas, ou seja,  visitantes e usuários comuns não terão acesso a funcionalidade. O sistema também valida as informações fornecidas durante os cadastros e as alterações, evitando registros incompletos, duplicados ou inválidos.
 
 <h3><ins>Sumário</ins></h3>
-O NEXORA terá como foco a consulta e o gerenciamento de jogos e bibliotecas pessoais, sem a necessidade de reproduzir todas as funcionalidades de uma plataforma comercial. A adição de jogos à biblioteca representará uma aquisição simulada, sem pagamentos reais ou downloads. Dessa forma, o desenvolvimento concentrará seus recursos nas funcionalidades essenciais para o gerenciamento do catálogo, na organização das bibliotecas e na diferenciação das permissões de acesso de cada tipo de usuário.
+O Nimbox terá como foco a consulta e o gerenciamento de jogos e bibliotecas pessoais, sem a necessidade de reproduzir todas as funcionalidades de uma plataforma comercial. A adição de jogos à biblioteca representará uma aquisição simulada, sem pagamentos reais ou downloads. Dessa forma, o desenvolvimento concentrará seus recursos nas funcionalidades essenciais para o gerenciamento do catálogo, na organização das bibliotecas e na diferenciação das permissões de acesso de cada tipo de usuário.
 <br>
 <br>
 <div align="center">
