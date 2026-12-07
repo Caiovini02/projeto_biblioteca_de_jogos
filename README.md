@@ -6,9 +6,11 @@ Bem vindos ao Nimbox
 
 <h3><ins>Introdução</ins></h3>
 O Nimbox será um sistema de gerenciamento de jogos digitais, cujo objetivo é oferecer aos usuários um ambiente para explorar um catálogo de jogos e organizar sua própria biblioteca. A aplicação contará com três tipos de usuários: administrador,usuário comum e visitante (usuário não cadastrado) cada um com permissões específicas para garantir o funcionamento adequado do sistema.
-
+<br>
+<br>
 O visitante poderá criar uma conta, realizar login, consultar o catálogo de jogos, pesquisar títulos específicos e filtrar os resultados por gênero. Também poderá acessar informações detalhadas sobre cada jogo, como título, descrição, gênero, desenvolvedor, ano de lançamento e preço informativo. Após se cadastrar o sistema permitirá que o usuário adicione jogos à sua biblioteca pessoal, consulte os títulos armazenados nela, além disso, terá acesso a funcionalidade de compra de jogos através do carrinho. 
-
+<br>
+<br>
 O administrador será responsável pelo gerenciamento do catálogo de jogos, podendo cadastrar novos títulos, editar informações existentes e remover jogos. Essas operações serão restritas a contas autorizadas, ou seja,  visitantes e usuários comuns não terão acesso a funcionalidade. O sistema também valida as informações fornecidas durante os cadastros e as alterações, evitando registros incompletos, duplicados ou inválidos.
 
 <h3><ins>Sumário</ins></h3>
@@ -20,7 +22,6 @@ O Nimbox terá como foco a consulta e o gerenciamento de jogos e bibliotecas pes
   <br>
 <img width="1200" height="1137" alt="Diagrama Projeto 1 período drawio(1 0)" src="https://github.com/user-attachments/assets/5a62cc51-191b-4be4-bd39-f21b3b9fa51d" />
 </div>
-
 <br>
 <br>
 <div align="center">
