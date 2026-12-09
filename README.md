@@ -28,5 +28,8 @@ O Nimbox tem como foco a consulta e o gerenciamento de jogos e bibliotecas pesso
 <h2>Diagrama arquitetural de alto nível</h2>
 </div>
 <br>
+<img width="835" height="716" alt="IMG-20261209-WA0006" src="https://github.com/user-attachments/assets/13d171fd-67db-4e52-85be-6b053bbecc38" />
 <br>
+<br>
+<hr>
 <h6>O NIMBOX é um projeto do 1º período do curso de bacharelado em Engenharia de Software do Instituto Federal da Paraíba (IFPB) e será disponibilizado como código aberto para servir de inspiração e de base para projetos pessoais.</h6> 
