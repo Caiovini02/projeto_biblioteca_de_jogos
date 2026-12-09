@@ -208,45 +208,6 @@ img {
     font: 800 22px/1.2 var(--f-titulo);
 }
 
-.miniaturas-galeria {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-}
-
-.miniatura {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--superficie);
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    color: var(--texto-secundario);
-    font-size: 13px;
-    cursor: pointer;
-    transition: border-color 0.15s;
-}
-
-.miniatura img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.miniatura:hover,
-.miniatura.ativa {
-    border-color: var(--destaque);
-}
-
-.miniatura.ativa {
-    box-shadow: inset 0 0 0 1px var(--destaque);
-    color: var(--texto);
-}
-
-
 /*------------------------------Conteúdo do jogo------------------------------*/
 .conteudo-jogo {
     display: flex;
@@ -305,6 +266,10 @@ img {
 .quantidade-avaliacoes {
     color: var(--texto-secundario);
     font-size: 14px;
+}
+
+.quantidade-avaliacoes:hover {
+    color: var(--destaque-texto);
 }
 
 .descricao-jogo h2,
@@ -473,6 +438,7 @@ a.botao-compra {
     background: var(--vidro);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+    scroll-margin-top: 84px;
 }
 
 .cabecalho-secao {
@@ -514,6 +480,165 @@ a.botao-compra {
 .estrelas-avaliacao {
     color: var(--destaque-texto);
     letter-spacing: 2px;
+}
+
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.sem-avaliacoes {
+    padding: 22px 20px;
+    border: 1px dashed var(--borda);
+    border-radius: 10px;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.aviso-avaliacao {
+    padding: 22px 20px;
+    border: 1px dashed var(--borda);
+    border-radius: 10px;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.aviso-avaliacao a {
+    color: var(--destaque-texto);
+    font-weight: 600;
+}
+
+.aviso-avaliacao a:hover {
+    text-decoration: underline;
+}
+
+.sua-avaliacao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--destaque);
+    border-radius: 10px;
+    background: var(--superficie);
+    font-weight: 600;
+}
+
+.sua-avaliacao small {
+    margin-left: auto;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.form-avaliacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--superficie);
+}
+
+.nota-estrelas {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.nota-estrelas legend {
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.estrelas-escolha {
+    display: inline-flex;
+    align-items: center;
+    direction: rtl;
+    gap: 4px;
+}
+
+.estrelas-escolha input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.estrelas-escolha label {
+    color: var(--borda);
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.estrelas-escolha input:checked ~ label:not(.nota-zero) {
+    color: var(--destaque-texto);
+}
+
+.estrelas-escolha:has(label:hover) label:not(.nota-zero) {
+    color: var(--borda);
+}
+
+.estrelas-escolha label:not(.nota-zero):hover,
+.estrelas-escolha label:not(.nota-zero):hover ~ label:not(.nota-zero) {
+    color: var(--destaque-texto);
+}
+
+.estrelas-escolha input:focus-visible + label {
+    border-radius: 4px;
+    outline: 2px solid var(--destaque-texto);
+    outline-offset: 3px;
+}
+
+.estrelas-escolha .nota-zero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 6px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    color: var(--texto-secundario);
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.estrelas-escolha .nota-zero:hover,
+.estrelas-escolha input:checked + .nota-zero {
+    color: var(--destaque-texto);
+    border-color: var(--destaque-texto);
+}
+
+.botao-avaliar {
+    padding: 11px 24px;
+    border-radius: 8px;
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-size: 16px;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
+}
+
+.botao-avaliar:hover {
+    background: var(--destaque-hover);
+}
+
+.botao-avaliar:focus-visible {
+    outline: 2px solid var(--destaque-texto);
+    outline-offset: 3px;
 }
 
 /*------------------------------Fim da Estrutura principal------------------------------*/
@@ -586,4 +711,17 @@ a.botao-compra {
         flex-wrap: wrap;
         padding: 14px 16px;
     }
+    
+    .sua-avaliacao small {
+        margin-left: 0;
+    }
+
+    .botao-avaliar {
+        width: 100%;
+    }
+
+    .estrelas-escolha label:not(.nota-zero) {
+        font-size: 30px;
+    }
+
 }
