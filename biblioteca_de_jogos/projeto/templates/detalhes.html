@@ -116,27 +116,109 @@
                     </form>
                 {% endif %}
             </section>
-
         </section>
     </article>
 
-    <section class="secao-avaliacoes" aria-labelledby="titulo-avaliacoes">
-        <div class="cabecalho-secao">
-            <h2 id="titulo-avaliacoes">Avaliações dos jogadores</h2>
-            <span class="total-avaliacoes">{{ jogo.avaliacoes }} avaliações</span>
-        </div>
+    <section id="avaliacoes" class="secao-avaliacoes" aria-labelledby="titulo-avaliacoes">
+    <div class="cabecalho-secao">
+        <h2 id="titulo-avaliacoes">Avaliações dos jogadores</h2>
+        <span class="total-avaliacoes">
+            {% if jogo.avaliacoes %}
+                {{ jogo.avaliacoes }}
+                {{ 'avaliação' if jogo.avaliacoes == 1 else 'avaliações' }}
+            {% else %}
+                Nenhuma avaliação ainda
+            {% endif %}
+        </span>
+    </div>
+    {% if usuario_logado %}
 
-        {# Avaliações individuais ainda não existem na fonte de dados: cartões de exemplo do protótipo #}
+        {% if minha_avaliacao %}
+            <div class="sua-avaliacao">
+                <span>Sua nota atual</span>
+                <span class="estrelas-avaliacao"
+                      role="img"
+                      aria-label="{{ minha_avaliacao.nota }} de 5 estrelas">
+                    {{ '★' * minha_avaliacao.nota }}{{ '☆' * (5 - minha_avaliacao.nota) }}
+                </span>
+                <small>Você pode alterar sua avaliação.</small>
+            </div>
+        {% endif %}
+
+        <form class="form-avaliacao"
+              action="{{ url_for('avaliar_jogo', jogo_id=jogo.id) }}"
+              method="post">
+
+            <fieldset class="nota-estrelas">
+                <legend>
+                    {{ 'Alterar sua nota' if minha_avaliacao else 'Sua nota' }}
+                </legend>
+                <div class="estrelas-escolha">
+                    {% for valor in [5, 4, 3, 2, 1, 0] %}
+                        <input type="radio"
+                               id="nota-{{ valor }}"
+                               name="nota"
+                               value="{{ valor }}"
+                               {% if minha_avaliacao and minha_avaliacao.nota == valor %}
+                                   checked
+                               {% endif %}
+                               required />
+
+                        <label for="nota-{{ valor }}"
+                               {% if valor == 0 %}
+                                   class="nota-zero"
+                               {% endif %}
+                               title="{{ valor }} {{ 'estrela' if valor == 1 else 'estrelas' }}">
+
+                            <span aria-hidden="true">
+                                {{ '0' if valor == 0 else '★' }}
+                            </span>
+                            <span class="so-leitor">
+                                {{ valor }} {{ 'estrela' if valor == 1 else 'estrelas' }}
+                            </span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+            </fieldset>
+            <button class="botao-avaliar" type="submit">
+                {{ 'Atualizar avaliação' if minha_avaliacao else 'Publicar avaliação' }}
+            </button>
+        </form>
+
+    {% else %}
+
+        <p class="aviso-avaliacao">
+            <a href="{{ url_for('login') }}">Entre na sua conta</a>
+            para avaliar este jogo.
+        </p>
+    {% endif %}
+    
+    {% for avaliacao in avaliacoes %}
+
         <article class="cartao-avaliacao">
-            <strong class="nome-avaliador">Usuário exemplo</strong>
-            <div class="estrelas-avaliacao" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+            <strong class="nome-avaliador">
+                {{ avaliacao.autor }}
+            </strong>
+
+            <div class="estrelas-avaliacao"
+                 role="img"
+                 aria-label="{{ avaliacao.nota }} de 5 estrelas">
+                {{ '★' * avaliacao.nota }}{{ '☆' * (5 - avaliacao.nota) }}
+            </div>
+
         </article>
 
-        <article class="cartao-avaliacao">
-            <strong class="nome-avaliador">Outro usuário</strong>
-            <div class="estrelas-avaliacao" role="img" aria-label="4 de 5 estrelas">★★★★☆</div>
-        </article>
-    </section>
+    {% else %}
+        <p class="sem-avaliacoes" role="status">
+            Este jogo ainda não possui avaliações publicadas.
+
+            {% if usuario_logado and not minha_avaliacao %}
+                Seja o primeiro a avaliar!
+            {% endif %}
+        </p>
+    {% endfor %}
+</section>
 
 </main>
 {% endblock %}

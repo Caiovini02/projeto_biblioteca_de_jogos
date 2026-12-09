@@ -2,6 +2,8 @@
 
 import re
 
+from projeto.avaliacoes import NOTA_MAXIMA, NOTA_MINIMA, NotaInvalida, converter_nota
+
 TAMANHO_MINIMO_SENHA = 8
 _FORMATO_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -89,3 +91,27 @@ def validar_jogo(dados):
         erros.append("Informe a descrição.")
 
     return erros
+
+# Validação das avaliações
+
+def validar_avaliacao(usuario, jogo, nota):
+    """Valida autenticação, existência do jogo e nota inteira de 0 a 5.
+
+    Qualquer usuário autenticado pode avaliar um jogo,
+    independentemente de possuí-lo em sua biblioteca.
+
+    Caso já exista uma avaliação do usuário para o jogo,
+    a nota anterior será atualizada.
+    """
+    if usuario is None:
+        return ["Entre na sua conta para avaliar um jogo."]
+
+    if jogo is None:
+        return ["Esse jogo não está mais no catálogo."]
+    try:
+        converter_nota(nota)
+    except NotaInvalida:
+        return [
+            f"Escolha uma nota de {NOTA_MINIMA} a {NOTA_MAXIMA} estrelas."
+        ]
+    return []

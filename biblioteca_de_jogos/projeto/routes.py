@@ -34,7 +34,15 @@ from projeto.autenticacao import (
     login_obrigatorio,
 )
 
-from projeto.forms import ler_jogo, validar_cadastro, validar_jogo
+from projeto.avaliacoes import (
+
+    avaliacoes_com_autor,
+    buscar_avaliacao,
+    registrar_avaliacao,
+    remover_avaliacoes_do_jogo,
+)
+
+from projeto.forms import ler_jogo, validar_cadastro, validar_jogo, validar_avaliacao
 from projeto.models import EmailJaCadastrado, cadastrar_usuario
 
 from projeto.carrinho import (
@@ -88,7 +96,9 @@ def homepage():
         frase_da_escolha=FRASE_DA_ESCOLHA,
         destaques=[] if filtrando else ordenar_por_lancamento(demais)[:QUANTIDADE_DE_DESTAQUES],
         promocoes=[] if filtrando else sorted(filtrar_promocao(todos, True), key=lambda jogo: jogo["desconto"], reverse=True),
-        melhores_avaliacoes=[] if filtrando else ordenar_jogos(todos, "rate")[:5],
+        melhores_avaliacoes=[] if filtrando else [
+            jogo for jogo in ordenar_jogos(todos, "rate") if jogo["avaliacoes"] > 0
+        ][:5],
     )
 
 
@@ -98,7 +108,43 @@ def detalhes(jogo_id):
     if jogo is None:
         abort(404)
     na_biblioteca = g.usuario is not None and jogo_id in ids_na_biblioteca(g.usuario["id"])
-    return render_template("detalhes.html", jogo=jogo, na_biblioteca=na_biblioteca)
+    return render_template(
+        "detalhes.html",
+        jogo=jogo,
+        na_biblioteca=na_biblioteca,
+        avaliacoes=avaliacoes_com_autor(jogo_id),
+        minha_avaliacao=buscar_avaliacao(jogo_id, g.usuario["id"]) if g.usuario else None,
+    )
+
+
+@app.route("/jogo/<int:jogo_id>/avaliar", methods=["POST"])
+@login_obrigatorio
+def avaliar_jogo(jogo_id):
+    jogo = buscar_jogo_por_id(jogo_id)
+    nota = request.form.get("nota")
+    erros = validar_avaliacao(g.usuario, jogo, nota)
+    if not erros:
+        _, atualizada = registrar_avaliacao(
+            jogo_id, g.usuario["id"], nota
+        )
+        if atualizada:
+            flash(
+                f"Sua avaliação de {jogo['titulo']} foi atualizada.",
+                "sucesso"
+            )
+        else:
+            flash(
+                f"Sua avaliação de {jogo['titulo']} foi publicada.",
+                "sucesso"
+            )
+    for erro in erros:
+        flash(erro, "erro")
+    if jogo is None:
+        return redirect(url_for("homepage"))
+    return redirect(
+        url_for("detalhes", jogo_id=jogo_id, _anchor="avaliacoes")
+    )
+
 
 
 @app.route("/admin/jogos/novo", methods=["GET", "POST"])
@@ -159,6 +205,9 @@ def excluir_jogo(jogo_id):
         return redirect(url_for("homepage"))
     remover_do_catalogo(jogo_id)
     remover_das_bibliotecas(jogo_id)
+
+    remover_avaliacoes_do_jogo(jogo_id) # Chama a funcao que remove as avaliacoes (coisa extra)
+    
     flash(f"{jogo['titulo']} foi excluído do catálogo.", "sucesso")
     return redirect(url_for("homepage"))
 
