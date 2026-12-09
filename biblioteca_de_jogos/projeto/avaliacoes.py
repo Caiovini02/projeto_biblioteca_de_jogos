@@ -11,8 +11,9 @@ CAMPOS = ['id', 'jogo_id', 'usuario_id', 'nota']
 _log = logging.getLogger(__name__)
 _trava = threading.Lock()
 
+
 #Validação das avaliações
-NOTA_MINIMA = 0
+NOTA_MINIMA = 1
 NOTA_MAXIMA = 5
 
 class NotaInvalida(ValueError):
@@ -31,6 +32,7 @@ def converter_nota(valor):
     if not isinstance(valor, int) or not NOTA_MINIMA <= valor <= NOTA_MAXIMA:
         raise NotaInvalida(valor)
     return valor
+
 
 # Armazenamento das avaliações
 
@@ -101,6 +103,7 @@ def registrar_avaliacao(jogo_id, usuario_id, nota):
         _acrescentar(nova)
         return nova, False
 
+
 # Consulta de avaliações
 
 def avaliacoes_do_jogo(jogo_id):
@@ -127,6 +130,7 @@ def resumo_avaliacoes():
 
 def resumo_do_jogo(jogo_id):
     return resumo_avaliacoes().get(jogo_id, (0.0, 0))
+
 
 # Caso o jogo seja excluido fiz uma funcao que apaga suas avaliacoes (coisa extra)
 

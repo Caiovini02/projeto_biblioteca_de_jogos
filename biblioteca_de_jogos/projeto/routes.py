@@ -35,14 +35,14 @@ from projeto.autenticacao import (
 )
 
 from projeto.avaliacoes import (
-    AvaliacaoJaRegistrada,
+
     avaliacoes_com_autor,
     buscar_avaliacao,
     registrar_avaliacao,
     remover_avaliacoes_do_jogo,
 )
 
-from projeto.forms import ler_jogo, validar_cadastro, validar_jogo
+from projeto.forms import ler_jogo, validar_cadastro, validar_jogo, validar_avaliacao
 from projeto.models import EmailJaCadastrado, cadastrar_usuario
 
 from projeto.carrinho import (
