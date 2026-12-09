@@ -20,7 +20,7 @@ O Nimbox tem como foco a consulta e o gerenciamento de jogos e bibliotecas pesso
 <div align="center">
 <h2>Diagrama dos U.C.</h2>
   <br>
-<img width="1200" height="1137" alt="Diagrama Projeto 1 período drawio(1 0)" src="https://github.com/user-attachments/assets/5a62cc51-191b-4be4-bd39-f21b3b9fa51d" />
+<img width="1000" height="818" alt="Diagrama Projeto 1 período drawio (2 0)" src="https://github.com/user-attachments/assets/e0483b7b-7cee-49a9-9a9b-f00406667eb4" />
 </div>
 <br>
 <br>
