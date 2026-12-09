@@ -26,6 +26,7 @@ import unicodedata
 from pathlib import Path
 
 from projeto import app
+from projeto.avaliacoes import resumo_avaliacoes
 
 CAMINHO_JOGOS = Path(__file__).resolve().parent.parent / "data" / "jogos.csv"
 
@@ -97,7 +98,13 @@ def _salvar_registros(registros):
 
 
 def carregar_jogos():
-    return [_converter(jogo) for jogo in _carregar_registros()]
+    resumo = resumo_avaliacoes()
+    jogos = [_converter(jogo) for jogo in _carregar_registros()]
+    for jogo in jogos:
+        media, quantidade = resumo.get(jogo['id'], (0.0, 0))
+        jogo['avaliacao'] = round(media, 1)
+        jogo['avaliacoes'] = quantidade
+    return jogos
 
 
 def salvar_no_catalogo(dados):
