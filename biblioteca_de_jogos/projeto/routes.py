@@ -35,7 +35,6 @@ from projeto.autenticacao import (
 )
 
 from projeto.avaliacoes import (
-
     avaliacoes_com_autor,
     buscar_avaliacao,
     registrar_avaliacao,
@@ -116,6 +115,8 @@ def detalhes(jogo_id):
         minha_avaliacao=buscar_avaliacao(jogo_id, g.usuario["id"]) if g.usuario else None,
     )
 
+
+# /--------------------Route de avaliações--------------------\
 
 @app.route("/jogo/<int:jogo_id>/avaliar", methods=["POST"])
 @login_obrigatorio
@@ -198,7 +199,7 @@ def editar_jogo(jogo_id):
 @app.route("/admin/jogos/<int:jogo_id>/excluir", methods=["POST"])
 @admin_obrigatorio
 def excluir_jogo(jogo_id):
-    """Exclui um jogo do catálogo e das bibliotecas (#126, #127 e #129)."""
+    """Exclui um jogo do catálogo, das bibliotecas e das avaliações (#126, #127 e #129)."""
     jogo = buscar_jogo_por_id(jogo_id)
     if jogo is None:
         flash("Não foi possível excluir: esse jogo não está mais no catálogo.", "erro")
@@ -206,7 +207,8 @@ def excluir_jogo(jogo_id):
     remover_do_catalogo(jogo_id)
     remover_das_bibliotecas(jogo_id)
 
-    remover_avaliacoes_do_jogo(jogo_id) # Chama a funcao que remove as avaliacoes (coisa extra)
+    # Remove as avaliações de um jogo excluído do catálogo.
+    remover_avaliacoes_do_jogo(jogo_id) 
     
     flash(f"{jogo['titulo']} foi excluído do catálogo.", "sucesso")
     return redirect(url_for("homepage"))

@@ -13,7 +13,7 @@ _trava = threading.Lock()
 
 
 #Validação das avaliações
-NOTA_MINIMA = 1
+NOTA_MINIMA = 0
 NOTA_MAXIMA = 5
 
 class NotaInvalida(ValueError):
@@ -79,6 +79,13 @@ def _acrescentar(avaliacao):
         escritor.writerow(avaliacao)
 
 def registrar_avaliacao(jogo_id, usuario_id, nota):
+    """Registra uma nova avaliação ou atualiza uma existente.
+
+    Mantém apenas uma avaliação por usuário para cada jogo.
+    Retorna uma tupla (avaliacao, atualizada), em que avaliacao
+    representa o registro armazenado e atualizada indica se
+    uma avaliação existente foi modificada.
+    """
     nota = converter_nota(nota)
     with _trava:
         
@@ -132,7 +139,7 @@ def resumo_do_jogo(jogo_id):
     return resumo_avaliacoes().get(jogo_id, (0.0, 0))
 
 
-# Caso o jogo seja excluido fiz uma funcao que apaga suas avaliacoes (coisa extra)
+# Remove as avaliações de um jogo excluído do catálogo
 
 def remover_avaliacoes_do_jogo(jogo_id):
     with _trava:
