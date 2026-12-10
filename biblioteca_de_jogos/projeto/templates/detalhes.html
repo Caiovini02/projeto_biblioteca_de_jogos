@@ -64,14 +64,20 @@
             </p>
             {% endif %}
 
-            <div class="avaliacao-geral">
+        <div class="avaliacao-geral">
+            {% if jogo.avaliacoes %}
                 <div class="estrelas" role="img" aria-label="{{ cheias }} de 5 estrelas">
                     <span>{{ '★' * cheias }}</span>
                     <span class="estrela-vazia">{{ '★' * (5 - cheias) }}</span>
                 </div>
-                <strong>{{ ('%.1f' | format(jogo.avaliacao)) | replace('.', ',') }}</strong>
-                <span class="quantidade-avaliacoes">{{ jogo.avaliacoes }} avaliações</span>
-            </div>
+                 <strong>{{ ('%.1f' | format(jogo.avaliacao)) | replace('.', ',') }}</strong>
+                 <a class="quantidade-avaliacoes" href="#avaliacoes">
+                    {{ jogo.avaliacoes }} {{ 'avaliação' if jogo.avaliacoes == 1 else 'avaliações' }}
+                 </a>
+            {% else %}
+                <a class="quantidade-avaliacoes" href="#avaliacoes">Sem avaliações ainda</a>
+            {% endif %}
+        </div>
 
             <section class="descricao-jogo">
                 <h2>Sobre o jogo</h2>
@@ -131,7 +137,8 @@
             {% endif %}
         </span>
     </div>
-    {% if usuario_logado %}
+    
+    {% if usuario_logado and not eh_admin %}
 
         {% if minha_avaliacao %}
             <div class="sua-avaliacao">
@@ -186,12 +193,19 @@
             </button>
         </form>
 
+    {% elif eh_admin %}
+
+        <p class="aviso-avaliacao">
+            Administradores não podem avaliar jogos.
+        </p>
+
     {% else %}
 
         <p class="aviso-avaliacao">
             <a href="{{ url_for('login') }}">Entre na sua conta</a>
             para avaliar este jogo.
         </p>
+
     {% endif %}
     
     {% for avaliacao in avaliacoes %}
@@ -213,7 +227,7 @@
         <p class="sem-avaliacoes" role="status">
             Este jogo ainda não possui avaliações publicadas.
 
-            {% if usuario_logado and not minha_avaliacao %}
+            {% if usuario_logado and not eh_admin and not minha_avaliacao %}
                 Seja o primeiro a avaliar!
             {% endif %}
         </p>

@@ -590,8 +590,8 @@ a.botao-compra {
     color: var(--borda);
 }
 
-.estrelas-escolha label:not(.nota-zero):hover,
-.estrelas-escolha label:not(.nota-zero):hover ~ label:not(.nota-zero) {
+.estrelas-escolha:has(label:hover) label:not(.nota-zero):hover,
+.estrelas-escolha:has(label:hover) label:not(.nota-zero):hover ~ label:not(.nota-zero) {
     color: var(--destaque-texto);
 }
 
