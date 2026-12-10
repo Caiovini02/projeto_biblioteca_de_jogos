@@ -11,12 +11,15 @@ Colunas do CSV:
 - ano: ano de lançamento, ex.: 2026 (opcional; se vazio, não aparece)
 - preco: valor cheio em reais, com ponto decimal (ex.: 199.90)
 - desconto: percentual inteiro (0 = sem promoção)
-- avaliacao: nota média de 0 a 5; avaliacoes: quantidade de avaliações
+- avaliacao, avaliacoes: não são lidas daqui; vêm de data/avaliacoes.csv (módulo avaliacoes)
 - capa: URL ou caminho da imagem (ex.: /static/img/capas/bloodborne.jpg); vazio mostra um placeholder com as iniciais
 - descricao: texto livre
 
-Ao carregar, cada jogo ganha duas chaves calculadas: preco_final (já com o
-desconto aplicado) e em_promocao (desconto > 0).
+Ao carregar, cada jogo ganha quatro chaves calculadas:
+- preco_final: preço após a aplicação do desconto.
+- em_promocao: indica se o jogo possui desconto.
+- avaliacao: nota média das avaliações publicadas.
+- avaliacoes: quantidade de avaliações publicadas.
 
 buscar_jogo_por_id() é o ponto de entrada para a página de detalhes.
 """
@@ -38,8 +41,6 @@ CAMPOS = [
     "ano",
     "preco",
     "desconto",
-    "avaliacao",
-    "avaliacoes",
     "capa",
     "descricao",
 ]
@@ -60,8 +61,6 @@ def _converter(jogo):
     jogo["id"] = int(jogo["id"])
     jogo["preco"] = float(jogo["preco"])
     jogo["desconto"] = int(jogo.get("desconto") or 0)
-    jogo["avaliacao"] = float(jogo.get("avaliacao") or 0)
-    jogo["avaliacoes"] = int(jogo.get("avaliacoes") or 0)
     jogo["preco_final"] = round(jogo["preco"] * (100 - jogo["desconto"]) / 100, 2)
     jogo["em_promocao"] = jogo["desconto"] > 0
     return jogo
@@ -122,8 +121,6 @@ def salvar_no_catalogo(dados):
         "genero": localizar_genero(listar_generos(registros), dados["genero"]),
         "preco": f"{float(dados['preco'].replace(',', '.')):.2f}",
         "desconto": int(dados["desconto"]),
-        "avaliacao": 0,
-        "avaliacoes": 0,
     }
     _salvar_registros(registros + [novo])
     return novo
