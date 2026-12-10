@@ -28,7 +28,7 @@ O Nimbox tem como foco a consulta e o gerenciamento de jogos e bibliotecas pesso
 <h2>Diagrama arquitetural de alto nível</h2>
 </div>
 <br>
-<img width="835" height="716" alt="IMG-20261209-WA0006" src="https://github.com/user-attachments/assets/13d171fd-67db-4e52-85be-6b053bbecc38" />
+<img width="835" height="716" alt="nimbox-arquitetura" src="https://github.com/user-attachments/assets/c2e08e03-7a8c-4df2-a94f-1aad860446c5" />
 <br>
 <br>
 <hr>
