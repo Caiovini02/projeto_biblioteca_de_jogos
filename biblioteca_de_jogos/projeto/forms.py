@@ -3,6 +3,7 @@
 import re
 
 from projeto.avaliacoes import NOTA_MAXIMA, NOTA_MINIMA, NotaInvalida, converter_nota
+from projeto.autenticacao import eh_admin
 
 TAMANHO_MINIMO_SENHA = 8
 _FORMATO_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -105,6 +106,9 @@ def validar_avaliacao(usuario, jogo, nota):
     """
     if usuario is None:
         return ["Entre na sua conta para avaliar um jogo."]
+
+    if eh_admin(usuario):
+        return ["Administradores não podem avaliar jogos."]
 
     if jogo is None:
         return ["Esse jogo não está mais no catálogo."]
